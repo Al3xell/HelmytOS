@@ -6,7 +6,7 @@ return function(f)
     ligne = function(e) return e.heure .. " ! " .. (e.zone and e.zone .. " : " or "") .. e.texte, e.grave and "alerte" or nil end,
     ouvrir = function(e)
       if e.noeud then B.ouvrir("reseau") elseif e.machine then B.ouvrir("usine", { machine = e.machine })
-      elseif e.circuit then B.ouvrir("energie") elseif e.stock then B.ouvrir("stocks") else B.ouvrir("processus") end
+      elseif e.circuit then B.ouvrir("energie") elseif e.stock then B.ouvrir("stocks") elseif e.plan then B.ouvrir("planification", { objet = e.plan }) else B.ouvrir("processus") end
     end })
   function a:dessiner(s)
     liste:dessiner(s, systeme.alertes.liste, 0, s.h - 3, L("Aucune alerte. Tout fonctionne."))

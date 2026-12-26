@@ -2,7 +2,7 @@
 -- un autre, ou tous : c'est ce que reçoivent les widgets et les applications.
 local M = {}
 
--- releves : liste de { nom, id, machines, circuits, conteneurs, interrupteurs, age }
+-- releves : liste de { nom, id, machines, recettes, circuits, conteneurs, interrupteurs, age }
 function M.neuve(releves)
   local v = {}
   local function reunir(champ)
@@ -28,20 +28,47 @@ function M.neuve(releves)
   function v.machine(id)
     for _, m in ipairs(v.machines()) do if m.id == id or m.nom == id then return m end end
   end
+  -- Débits par objet, en unités par minute, sur toutes les entrées et sorties des recettes :
+  -- objet -> { produit, consomme, prevu, besoin, veille, producteurs = { { m, parmin, zone } } }
+  -- prevu et besoin : à pleine cadence, sans les machines en veille ; veille : ce qu'elles produiraient.
+  function v.flux()
+    local t, rec, zones = {}, {}, {}
+    for _, r in ipairs(releves) do
+      for n, x in pairs(r.recettes or {}) do rec[n] = rec[n] or x end
+      for _, m in ipairs(r.machines or {}) do if zones[m.id] == nil then zones[m.id] = r.nom or false end end
+    end
+    local function de(o)
+      t[o] = t[o] or { produit = 0, consomme = 0, prevu = 0, besoin = 0, veille = 0, producteurs = {} }
+      return t[o]
+    end
+    local function sortie(m, o, parmin, actif)
+      local f = de(o)
+      f.producteurs[#f.producteurs + 1] = { m = m, parmin = parmin, zone = zones[m.id] or nil }
+      if actif then f.prevu = f.prevu + parmin; f.produit = f.produit + parmin * (m.prod or 0) else f.veille = f.veille + parmin end
+    end
+    for _, m in ipairs(v.machines()) do
+      local r, actif = rec[m.recette or ""], m.etat ~= "veille"
+      if r and r.duree > 0 then
+        local k = 60 / r.duree * (m.cadence or 1)
+        for _, s in ipairs(r.sorties) do sortie(m, s.nom, s.n * k * (m.boost or 1), actif) end
+        for _, e in ipairs(r.entrees) do
+          local f = de(e.nom)
+          if actif then f.besoin = f.besoin + e.n * k; f.consomme = f.consomme + e.n * k * (m.prod or 0) end
+        end
+      elseif m.objet then sortie(m, m.objet, m.prevu or 0, actif) end
+    end
+    return t
+  end
   -- Objets produits par minute, triés par nom : { { nom, parmin, prevu, alerte } }
   function v.production()
-    local t = {}
-    for _, m in ipairs(v.machines()) do
-      if m.objet then
-        local p = t[m.objet] or { nom = m.objet, parmin = 0, prevu = 0 }
-        t[m.objet] = p
-        p.parmin = p.parmin + (m.parmin or 0)
-        p.prevu = p.prevu + (m.prevu or 0)
-        if m.etat == "ralentie" or m.etat == "arretee" then p.alerte = true end
+    local r = {}
+    for o, f in pairs(v.flux()) do
+      if #f.producteurs > 0 then
+        local p = { nom = o, parmin = f.produit, prevu = f.prevu + f.veille }
+        for _, x in ipairs(f.producteurs) do if x.m.etat == "ralentie" or x.m.etat == "arretee" then p.alerte = true end end
+        r[#r + 1] = p
       end
     end
-    local r = {}
-    for _, p in pairs(t) do r[#r + 1] = p end
     table.sort(r, function(a, b) return a.nom < b.nom end)
     return r
   end

@@ -1,10 +1,10 @@
 -- Assemble l'OS : réglages, écran, services, puis boucle principale.
 local U, F, N, J, L = require("util"), require("fichiers"), require("noyau"), require("journal"), require("langue")
 local B, Us, R, A = require("bureau"), require("usine"), require("reseau"), require("alertes")
-local K, D = require("clavier"), require("donnees")
+local K, D, P = require("clavier"), require("donnees"), require("plan")
 
 local M = {
-  version = "0.1.0", L = L, noyau = N, bureau = B, usine = Us, reseau = R, alertes = A, journal = J,
+  version = "0.1.0", L = L, noyau = N, bureau = B, usine = Us, reseau = R, alertes = A, plan = P, journal = J,
   pct = U.pct, nombre = U.nombre, duree = U.duree, mesures = { appels = 0, ms = 0, images = 0 },
   etats = { marche = "En marche", ralentie = "Ralentie", arretee = "Arrêtée", veille = "En veille" },
 }
@@ -178,16 +178,18 @@ function M.preparer()
   R.local_ = function() return Us.releve end
   R.alertes_locales = function()
     local r = {}
-    for _, a in ipairs(A.liste) do if not a.zone then r[#r + 1] = a end end
+    for _, a in ipairs(A.liste) do if not a.zone and not a.commune then r[#r + 1] = a end end
     return r
   end
-  A.sources = { function() return A.du_releve(Us.releve, Us.seuils) end, R.alertes, memoire }
+  A.sources = { function() return A.du_releve(Us.releve, Us.seuils) end, R.alertes, P.alertes, memoire }
 
+  R.plan = P
+  P.demarrer(Us, R)
   Us.demarrer()
   R.demarrer()
   N.creer("alertes", function() while true do A.calculer(); N.dormir(1) end end, { protege = true, service = true })
   N.creer("journal", function() while true do N.dormir(5); J.vider() end end, { protege = true, service = true })
-  for _, s in ipairs({ "usine", "alertes", "reseau", "widgets" }) do N.abonner(s, function() B.signal(s) end) end
+  for _, s in ipairs({ "usine", "alertes", "reseau", "widgets", "plan" }) do N.abonner(s, function() B.signal(s) end) end
   N.abonner("avis", function(t, a) B.prevenir(t, a) end)
   N.abonner("nouvelle_alerte", function(a)
     J.noter("alerte", (a.zone and a.zone .. " : " or "") .. a.texte)

@@ -10,7 +10,7 @@ for _, g in ipairs({ "T2", "T1" }) do
   end)
   test("toutes les applications s'ouvrent, " .. g, function()
     local p = demarrer(g)
-    for _, a in ipairs({ "usine", "energie", "stocks", "alertes", "reseau", "terminal", "fichiers", "editeur", "processus", "reglages" }) do
+    for _, a in ipairs({ "usine", "energie", "stocks", "planification", "alertes", "reseau", "terminal", "fichiers", "editeur", "processus", "reglages" }) do
       p.G.systeme.bureau.ouvrir(a)
       Sim.avancer(0.5)
       voit_pas(p, "s'est arrêtée")

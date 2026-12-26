@@ -15,6 +15,7 @@ end
 M.catalogue = {
   { "usine", "Usine", 2, "machines et production" }, { "energie", "Énergie", 2, "circuits et batteries" },
   { "stocks", "Stocks", 2, "conteneurs et seuils" }, { "alertes", "Alertes", 2, "problèmes en cours" },
+  { "planification", "Planification", 2, "objectifs de production" },
   { "reseau", "Réseau", 4, "ordinateurs associés" }, { "terminal", "Terminal", 3, "commandes" },
   { "fichiers", "Fichiers", 3, "disque" }, { "editeur", "Éditeur", 3, "scripts Lua" },
   { "processus", "Processus", 3, "mémoire et journal" }, { "reglages", "Réglages", 3, "langue, écran, ordinateur" },

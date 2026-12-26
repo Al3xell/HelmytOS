@@ -29,6 +29,7 @@ Types de réglages : `texte`, `nombre`, `oui_non`, `objet`, `machine`, `interrup
 | `usine.stock("Vis")` | quantité dans les conteneurs |
 | `usine.stocks()` | table objet → quantité |
 | `usine.production()` | liste de `{ nom, parmin, prevu, alerte }` |
+| `usine.flux()` | table objet → `{ produit, consomme, prevu, besoin, veille }`, par minute |
 | `usine.energie()` | `{ production, conso, capacite, part, batterie, batterie_max, fusible }` en MW |
 | `usine.machines()` | liste de `{ id, nom, groupe, etat, prod, cadence, recette, objet, parmin, cause, manque }` |
 | `usine.machine("Vis 2")` | une machine, par nom ou identifiant |

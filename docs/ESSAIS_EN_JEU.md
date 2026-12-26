@@ -17,6 +17,7 @@ Collez `eeprom/essai.lua` dans l'EEPROM d'un ordinateur relié à quelques machi
 - Il démarre sur T2, puis sur T1. Notez la mémoire affichée en haut.
 - Les couleurs T1 ressemblent à celles du T2 (conversion supposée, à confirmer).
 - Les chiffres correspondent à ceux du jeu : production, énergie, stocks.
+- Planification : un objectif juste au-dessus de la production passe en manque, avec la bonne cause ; en dessous, il est tenu.
 - Une foreuse arrêtée est signalée ; pompes et gares ne le sont pas.
 - Veille, cadence, recette, interrupteur et fusible agissent sur la bonne machine.
 - Personnaliser : ajouter, régler, déplacer, retirer, enregistrer, redémarrer.

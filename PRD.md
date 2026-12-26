@@ -98,6 +98,16 @@ return {
 - **SUP-5 (P0)** Alertes : fusible sauté, machine arrêtée, stock sous un seuil choisi.
 - **SUP-6 (P1)** Historique court et graphiques.
 
+### Planification
+- **PLA-1 (P0)** Objectif de production par objet, en unités par minute, pour toute l'usine.
+- **PLA-2 (P0)** Comparaison en direct avec toutes les zones : produit, consommé par les machines, net, écart. L'objectif est tenu quand le net l'atteint, à 1 % près.
+- **PLA-3 (P0)** Cause du manque : machines ralenties ou arrêtées, machines en veille, ou capacité installée trop faible avec le nombre de machines à ajouter.
+- **PLA-4 (P0)** Objectifs partagés entre ordinateurs associés ; la dernière modification l'emporte, un retrait compris.
+- **PLA-5 (P0)** Total marqué incomplet si un ordinateur associé est muet.
+- **PLA-6 (P0)** Alerte quand un objectif n'est pas tenu pendant une minute, sauf si le total est incomplet. Widget des objectifs.
+
+Limite : une machine sans recette, comme une foreuse, n'entre pas dans le calcul. Le minerai extrait n'est donc pas compté.
+
 ### Contrôle
 - **CTL-1 (P0)** Veille et reprise d'une machine ou d'un groupe.
 - **CTL-2 (P0)** Changement de recette parmi celles de la machine. L'interface prévient de l'effet possible sur le contenu de la machine.
@@ -161,6 +171,8 @@ Chaque ordinateur, ou nœud, fait tourner un FicsitOS complet et gère sa zone. 
 | Chemin du dossier disque : `%LocalAppData%\FactoryGame\Saved\SaveGames\Computers` selon la documentation du mod | Condition de SYS-3 |
 | Couleurs du T1, supposées linéaires | Lisibilité sur T1 |
 | Machines sans recette (foreuses, pompes, gares) : seules celles qui ont un cycle de production sont suivies | Fausses alertes de SUP-5 |
+| Débits calculés à partir de `productivity`, une moyenne du jeu | Justesse et délai de réaction de PLA-2 |
+| Minerai extrait par une foreuse, sans recette lisible | Limite de PLA-2 |
 | Effet de `setRecipe` sur les objets déjà dans la machine | Avertissement de CTL-2 |
 | Fluidité selon le nombre de machines et de commandes de dessin | Fixe les fréquences de rafraîchissement |
 | Débit et perte de messages avec plusieurs nœuds, par câble, routeur et sans fil | Fixe le rythme des échanges de NET-3 et NET-4 |

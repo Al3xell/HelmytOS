@@ -16,7 +16,7 @@ Dans `outils/` (après `npm install`) :
 - `node manifeste.js` : à relancer après toute modification dans `disque/`, sinon un test échoue.
 
 - `PRODUCT.md` : vérité produit (utilisateurs, contraintes, principes).
-- `PRD.md` : exigences numérotées (SYS, BUR, WID, SUP, CTL, NET, DEV), risques et décisions ouvertes.
+- `PRD.md` : exigences numérotées (SYS, BUR, WID, SUP, PLA, CTL, NET, DEV), risques et décisions ouvertes.
 - `docs/ESSAIS_EN_JEU.md` : points à contrôler en jeu, cités par les tickets.
 - `DESIGN.md` : direction artistique (mosaïque holographique), provisoire jusqu'au premier rendu en jeu. Maquette : `docs/design/bureau.html`.
 
@@ -44,6 +44,7 @@ FicsitOS est écrit en Lua et tourne dans Satisfactory, sur un ordinateur du mod
 - `lib/systeme.lua` assemble tout (globale `systeme`) et contient la boucle principale. `lib/noyau.lua` : processus, coroutines, isolation des erreurs.
 - Rendu : les applications remplissent une `surface` (ordres en cellules de texte) ; `ecran_t1.lua` et `ecran_t2.lua` exécutent ces ordres. Une application n'appelle jamais le GPU.
 - `lib/usine.lua` lit et commande ; `lib/vue.lua` donne la même interface pour un relevé local, distant ou global ; `lib/reseau.lua` échange les relevés, relus par `donnees.lire` (jamais `load` sur un contenu reçu).
+- `lib/plan.lua` : objectifs de production, comparés aux débits de `vue.flux()` et fusionnés entre ordinateurs associés.
 - `lib/bureau.lua` : fenêtres, dialogues, entrées. `lib/widgets.lua` : grille et dispositions.
 - Textes : `L("français")`, traduits dans `usr/langues/en.lua` (un test signale les oublis).
 - `tests/sim.lua` imite l'API du mod de façon stricte. Toute nouvelle méthode du mod s'y ajoute après lecture de son code C++. L'accueil est fait de widgets : un fichier Lua par widget, avec `lire` et `dessiner` séparés, sans accès au GPU (PRD, WID-1 à WID-10).

@@ -101,7 +101,9 @@ local function lire_machine(id, o)
       local s = rec.sorties[1]
       if s and rec.duree > 0 then
         m.objet = s.nom
-        m.prevu = s.n * 60 / rec.duree * m.cadence * (champ(o, "currentProductionBoost") or 1)
+        local boost = champ(o, "currentProductionBoost") or 1
+        if boost ~= 1 then m.boost = boost end
+        m.prevu = s.n * 60 / rec.duree * m.cadence * boost
         m.parmin = m.prevu * prod
       end
     end
@@ -185,6 +187,9 @@ function M.scruter()
     if (a.groupe or "~") ~= (b.groupe or "~") then return (a.groupe or "~") < (b.groupe or "~") end
     return a.nom < b.nom
   end)
+  -- Chaque recette n'est notée qu'une fois : les débits s'en déduisent (vue.flux).
+  r.recettes = {}
+  for _, m in ipairs(r.machines) do if m.recette then r.recettes[m.recette] = recettes[m.recette] end end
   r.t = N.ms()
   M.releve = r
   M.prets = true

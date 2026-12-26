@@ -5,7 +5,7 @@ local D = require("donnees")
 local F = require("fichiers")
 local J = require("journal")
 local L = require("langue")
-local M = { port = 4700, vus = {}, amis = {}, donnees = {}, demandes = {}, carte = nil }
+local M = { port = 4700, vus = {}, amis = {}, donnees = {}, demandes = {}, carte = nil, plan = { objets = {}, fusionner = function() end } }
 local CHEMIN = "/etc/noeuds.conf"
 local MARQUE, TAILLE, MUET, PERIODE = "FOS1", 900, 20000, 4
 local MAX_MORCEAUX = 400
@@ -57,11 +57,11 @@ local function resume()
   local r = M.local_()
   local m = {}
   for _, x in ipairs(r.machines) do
-    m[#m + 1] = { id = x.id, nom = x.nom, groupe = x.groupe, etat = x.etat, prod = x.prod, objet = x.objet, parmin = x.parmin, prevu = x.prevu, cause = x.cause, manque = x.manque, recette = x.recette, cadence = x.cadence }
+    m[#m + 1] = { id = x.id, nom = x.nom, groupe = x.groupe, etat = x.etat, prod = x.prod, objet = x.objet, parmin = x.parmin, prevu = x.prevu, cause = x.cause, manque = x.manque, recette = x.recette, cadence = x.cadence, boost = x.boost }
   end
   local a = {}
   for _, x in ipairs(M.alertes_locales()) do a[#a + 1] = { cle = x.cle, texte = x.texte, heure = x.heure } end
-  return { v = 1, machines = m, circuits = r.circuits, conteneurs = r.conteneurs, interrupteurs = r.interrupteurs, alertes = a }
+  return { v = 1, machines = m, recettes = r.recettes, plan = M.plan.objets, circuits = r.circuits, conteneurs = r.conteneurs, interrupteurs = r.interrupteurs, alertes = a }
 end
 
 function M.publier()
@@ -85,12 +85,27 @@ local function liste_sure(l, texte)
   return r
 end
 -- Un autre ordinateur peut avoir une autre version : on ne garde que des champs du bon type.
-local TYPES = { nom = "string", groupe = "string", etat = "string", prod = "number", objet = "string", parmin = "number", prevu = "number", cause = "string", manque = "string", recette = "string", cadence = "number", production = "number", conso = "number", capacite = "number", batterie = "number", batterie_max = "number", heure = "string", texte = "string", cle = "string", id = "string" }
+local TYPES = { nom = "string", groupe = "string", etat = "string", prod = "number", objet = "string", parmin = "number", prevu = "number", cause = "string", manque = "string", recette = "string", cadence = "number", boost = "number", production = "number", conso = "number", capacite = "number", batterie = "number", batterie_max = "number", heure = "string", texte = "string", cle = "string", id = "string" }
 local function nettoyer(l)
   for _, e in ipairs(l) do
     for k, t in pairs(TYPES) do if e[k] ~= nil and type(e[k]) ~= t then e[k] = nil end end
   end
   return l
+end
+
+local function recettes_sures(t)
+  local r = {}
+  local function liste(l)
+    local s = {}
+    for _, e in ipairs(liste_sure(l, "nom")) do if type(e.n) == "number" then s[#s + 1] = { nom = e.nom, n = e.n } end end
+    return s
+  end
+  for n, x in pairs(type(t) == "table" and t or {}) do
+    if type(n) == "string" and type(x) == "table" and type(x.duree) == "number" then
+      r[n] = { nom = n, duree = x.duree, entrees = liste(x.entrees), sorties = liste(x.sorties) }
+    end
+  end
+  return r
 end
 
 local function recevoir_releve(id, num, i, n, s)
@@ -106,7 +121,7 @@ local function recevoir_releve(id, num, i, n, s)
   local r = {
     id = id, t = N.ms(), heure = M.heure(),
     machines = nettoyer(liste_sure(d.machines, "nom")), circuits = nettoyer(liste_sure(d.circuits, "id")),
-    conteneurs = liste_sure(d.conteneurs, "id"), interrupteurs = nettoyer(liste_sure(d.interrupteurs, "id")), alertes = nettoyer(liste_sure(d.alertes, "texte")),
+    recettes = recettes_sures(d.recettes), conteneurs = liste_sure(d.conteneurs, "id"), interrupteurs = nettoyer(liste_sure(d.interrupteurs, "id")), alertes = nettoyer(liste_sure(d.alertes, "texte")),
   }
   for _, c in ipairs(r.conteneurs) do
     local o = {}
@@ -116,6 +131,7 @@ local function recevoir_releve(id, num, i, n, s)
     c.objets = o
   end
   M.donnees[id] = r
+  M.plan.fusionner(d.plan)
   N.emettre("reseau")
 end
 

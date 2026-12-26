@@ -1,10 +1,10 @@
 ---
 id: "HEL-NR2Y"
 title: "Déplacer le PRD à la racine et réserver les artefacts au design"
-status: "review"
+status: "done"
 priority: "normal"
 created: "2026-12-26T15:51:57.558Z"
-updated: "2026-12-26T15:59:15.817Z"
+updated: "2026-12-26T16:04:53.596Z"
 ---
 
 Demande de l'utilisateur : les artefacts ne contiennent que les maquettes et documents de design ; le PRD est le fichier `PRD.md` à la racine.
@@ -38,3 +38,6 @@ PRD.md est à la racine, liens et règle des livrables corrigés. Réponse de l'
 **À contrôler**
 
 Ouvrir PRD.md à la racine et vérifier que seul l'artefact de design reste pour ce projet.
+
+<!-- gpc:entry {"at":"2026-12-26T16:04:53.596Z","by":"human","status":"done"} -->
+### 2026-12-26 16:04 UTC, utilisateur, Terminé
