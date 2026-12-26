@@ -9,7 +9,7 @@ Un système d'exploitation pour les ordinateurs du mod [FicsIt-Networks](https:/
 - [Installer](docs/INSTALLATION.md)
 - [Écrire un widget, un script ou une application](docs/WIDGETS.md)
 - [Essais à faire en jeu](docs/ESSAIS_EN_JEU.md)
-- [Plan de travail](docs/PLAN.md), [PRD](docs/PRD.md), [vérité produit](PRODUCT.md), [design](DESIGN.md)
+- [PRD](PRD.md), [vérité produit](PRODUCT.md), [design](DESIGN.md)
 
 ## Développer
 

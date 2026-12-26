@@ -1,6 +1,6 @@
 # PRD : FicsitOS
 
-Statut : brouillon v0.1, 26 décembre 2026. Contexte produit : [PRODUCT.md](../PRODUCT.md).
+Statut : brouillon v0.1, 26 décembre 2026. Contexte produit : [PRODUCT.md](PRODUCT.md).
 Référence technique : FicsIt-Networks 1.3.0, dépôt lu le 26 décembre 2026.
 
 ## 1. Problème
@@ -55,7 +55,7 @@ FicsitOS se comporte comme un vrai système d'exploitation, sur le modèle d'un 
 - **SYS-10 (P1)** Gestionnaire de paquets pour ajouter ou retirer des applications.
 
 ### Bureau
-- **BUR-1 (P0)** Fenêtres en mosaïque sur T2 et T1 : ouvrir, fermer, déplacer d'une tuile à l'autre, redimensionner, passer en plein écran ; espaces de travail, barre système et lanceur. Toutes ces actions sont possibles à la souris comme au clavier. Pas de fenêtres flottantes en v1. Direction artistique : [DESIGN.md](../DESIGN.md).
+- **BUR-1 (P0)** Fenêtres en mosaïque sur T2 et T1 : ouvrir, fermer, déplacer d'une tuile à l'autre, redimensionner, passer en plein écran ; espaces de travail, barre système et lanceur. Toutes ces actions sont possibles à la souris comme au clavier. Pas de fenêtres flottantes en v1. Direction artistique : [DESIGN.md](DESIGN.md).
 - **BUR-2 (P0)** Mode mural (gros texte, grandes cibles) et mode poste (dense, clavier et souris).
 - **BUR-3 (P0)** Gestionnaire de fichiers : ouvrir, créer, renommer, déplacer, supprimer avec confirmation.
 - **BUR-4 (P0)** Alertes visibles depuis toutes les applications.
