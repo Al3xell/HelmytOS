@@ -33,7 +33,7 @@ But : savoir si la direction tient en jeu avant de construire dessus. Ce code po
 - [x] Redessin seulement quand une valeur change
 - [ ] Clic sur un bouton, à l'écran et dans l'interface de l'ordinateur
 - [ ] Mesures relevées en jeu : mémoire, durée d'une image
-- [x] Essais séparés : erreur dans une tâche `async`, accents à l'écran et dans un fichier
+- [ ] Essais séparés : erreur dans une tâche `async`, accents à l'écran et dans un fichier
 
 **Fini quand** l'accueil réduit tourne 30 minutes sans planter et que les mesures sont notées dans le PRD, section 8.
 
@@ -83,8 +83,7 @@ But : savoir si la direction tient en jeu avant de construire dessus. Ce code po
 ## Lot 6 : version publique
 
 - [x] Installation et mise à jour par Internet Card, avec retour à la version précédente
-- [x] Guide d'installation
-- [ ] Version publiée : attend le compte GitHub et la licence
+- [ ] Version publiée, avec le guide d'installation déjà écrit : attend le compte GitHub et la licence
 
 **Fini quand** une personne extérieure au projet installe l'OS avec le guide seul.
 
