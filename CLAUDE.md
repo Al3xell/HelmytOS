@@ -8,6 +8,7 @@ Phase de cadrage : aucun code Lua, aucune commande de build, de lint ou de test 
 
 - `PRODUCT.md` : vérité produit (utilisateurs, contraintes, principes).
 - `docs/PRD.md` : exigences numérotées (SYS, BUR, WID, SUP, CTL, NET, DEV), risques et décisions ouvertes.
+- `docs/PLAN.md` : lots, état, critères de fin, règles de branches et de commits. À lire avant de commencer un travail, à tenir à jour après.
 - `DESIGN.md` : direction artistique (mosaïque holographique), provisoire jusqu'au premier rendu en jeu. Maquette : `docs/design/bureau.html`.
 
 ## Cible d'exécution
@@ -34,4 +35,5 @@ Noyau, puis rendu T1/T2 derrière une interface commune, puis services (usine, a
 Tout design et tout rapport est aussi mis dans un artefact Claude, en plus du fichier du dépôt. Mettre à jour l'artefact existant plutôt qu'en créer un autre, et relire l'artefact avant : il a pu être modifié à la main.
 
 - PRD (`docs/PRD.md`) : https://claude.ai/artifact/58BrsphwqXfaX85crRr4yR
+- Plan de travail (`docs/PLAN.md`) : https://claude.ai/artifact/8uexWYAPzG5r6gGvAeUpQF
 - Design (`DESIGN.md`, `docs/design/`) : https://claude.ai/artifact/2S11v1DsyohXReQqq2Wxd3
