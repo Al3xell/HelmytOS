@@ -143,7 +143,7 @@ Chaque ordinateur, ou nœud, fait tourner un FicsitOS complet et gère sa zone. 
 
 - **Rendu T2 :** chaque `flush` remplace toute l'image. On redessine sur changement, pas en continu. Les commandes de dessin sont transmises aux clients par lots, donc leur nombre compte en multijoueur.
 - **Rendu T1 :** la documentation annonce 150 × 50 caractères au plus, le code accepte 300 × 100. On conçoit pour 120 × 30, la taille par défaut.
-- **Processeur :** un long calcul sans appel d'API fait planter l'ordinateur ; les traitements sont découpés.
+- **Processeur :** un long calcul sans appel d'API fige l'ordinateur ; les traitements sont découpés.
 - **Lecture d'usine :** interroger les machines par petits groupes, pas toutes à chaque tick.
 - **Réseau :** un message porte au plus 7 valeurs simples (nombre, texte, booléen), sur un port de 0 à 10000. Les données composées sont converties en texte. La file d'un ordinateur garde 1000 signaux et ignore les suivants : on envoie des résumés, à intervalle régulier et sur changement.
 - **Zones :** des nœuds sur le même réseau de câbles voient les mêmes composants. Séparer les zones par des Network Routers évite les doublons et allège chaque ordinateur.
@@ -156,14 +156,16 @@ Chaque ordinateur, ou nœud, fait tourner un FicsitOS complet et gère sa zone. 
 | Point | Pourquoi |
 |---|---|
 | RAM consommée par l'OS et quatre applications | Fixe la configuration minimale |
-| Isolation des erreurs avec `async` | Condition de SYS-4 |
+| Isolation des erreurs avec des coroutines Lua (`async` n'est pas utilisé) | Condition de SYS-4 |
 | Accès aux fichiers et caractères accentués, sur T1 et T2 | Condition de SYS-6 |
-| Chemin exact du dossier disque dans la sauvegarde | Condition de SYS-3 |
+| Chemin du dossier disque : `%LocalAppData%\FactoryGame\Saved\SaveGames\Computers` selon la documentation du mod | Condition de SYS-3 |
+| Couleurs du T1, supposées linéaires | Lisibilité sur T1 |
+| Machines sans recette (foreuses, pompes, gares) : seules celles qui ont un cycle de production sont suivies | Fausses alertes de SUP-5 |
 | Effet de `setRecipe` sur les objets déjà dans la machine | Avertissement de CTL-2 |
 | Fluidité selon le nombre de machines et de commandes de dessin | Fixe les fréquences de rafraîchissement |
 | Débit et perte de messages avec plusieurs nœuds, par câble, routeur et sans fil | Fixe le rythme des échanges de NET-3 et NET-4 |
 | Authentification d'un nœud associé (adresse de l'émetteur, code partagé) | Condition de NET-2 et NET-6 |
-| Un widget qui boucle sans fin | WID-8 couvre les erreurs, pas ce cas : il peut faire planter l'ordinateur entier |
+| Un widget qui boucle sans fin | WID-8 couvre les erreurs, pas ce cas : il fige l'ordinateur entier (code du mod lu, à confirmer en jeu) |
 | Coût d'un accueil complet (7 widgets) en dessin et en RAM | Fixe le nombre de widgets conseillé |
 
 ## 9. Étapes
@@ -180,4 +182,3 @@ Chaque ordinateur, ou nœud, fait tourner un FicsitOS complet et gère sa zone. 
 - Compte et dépôt GitHub publics (nécessaires à SYS-2).
 - Licence.
 - Support du multijoueur en v1.
-- Tests hors du jeu : simulateur Lua de l'API, ou tests en jeu uniquement.

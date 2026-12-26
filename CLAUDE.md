@@ -4,7 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## État du projet
 
-Phase de cadrage : aucun code Lua, aucune commande de build, de lint ou de test n'existe encore. Mettre ce fichier à jour dès que l'un d'eux apparaît.
+Version 0.1.0 : lots 0 à 6 codés et testés au simulateur, **jamais essayés en jeu**. Ne pas présenter un test du simulateur comme une validation en jeu.
+
+## Commandes
+
+Dans `outils/` (après `npm install`) :
+
+- `node tester.js` : tous les tests ; `node tester.js "réseau"` : ceux dont le nom contient ce texte.
+- `sh capturer.sh` : convertit en PNG les images produites par les tests (`outils/sortie/`).
+- `node manifeste.js` : à relancer après toute modification dans `disque/`, sinon un test échoue.
 
 - `PRODUCT.md` : vérité produit (utilisateurs, contraintes, principes).
 - `docs/PRD.md` : exigences numérotées (SYS, BUR, WID, SUP, CTL, NET, DEV), risques et décisions ouvertes.
@@ -20,15 +28,24 @@ FicsitOS est écrit en Lua et tourne dans Satisfactory, sur un ordinateur du mod
 
 ## Pièges de la plateforme
 
-- Une boucle longue sans appel d'API, ou un dépassement de RAM, fait planter l'ordinateur en jeu.
+- Une boucle sans fin fige l'ordinateur ; un dépassement de RAM le fait planter.
+- Un `Future` n'avance que si on appelle `poll()` ; `canGet()` ne fait que lire l'état.
+- `event.pull` seulement dans la boucle principale (`systeme.lua`) ; ailleurs, `noyau.dormir`.
+- La classe `Factory` couvre aussi pompes, gares et générateurs.
 - GPU T2 : `flush` affiche les dessins en attente puis vide le tampon ; chaque image doit être redessinée en entier. Polices fixes : une normale, une monospace (Fira Code), sans gras ni flou.
 - GPU T1 : grille de caractères, 120 × 30 par défaut. Le code accepte 300 × 100, la documentation annonce 150 × 50.
 - Les événements souris T1 donnent des cellules (`x`, `y`), ceux du T2 un `Vector2D`.
 - Messages entre ordinateurs (`NetworkCard`) : 7 valeurs simples au plus, ni table ni référence. La file garde 1000 signaux, le reste est perdu.
 
-## Architecture prévue (PRD, section 7)
+## Architecture
 
-Noyau, puis rendu T1/T2 derrière une interface commune, puis services (usine, alertes, réglages, réseau), puis applications. Une application n'appelle jamais le GPU directement. L'accueil est fait de widgets : un fichier Lua par widget, avec `lire` et `dessiner` séparés, sans accès au GPU (PRD, WID-1 à WID-10).
+- `eeprom/ficsitos.lua` monte le disque, installe ou restaure une version, puis lance `disque/boot/init.lua`, qui fournit `require` et `charger`.
+- `lib/systeme.lua` assemble tout (globale `systeme`) et contient la boucle principale. `lib/noyau.lua` : processus, coroutines, isolation des erreurs.
+- Rendu : les applications remplissent une `surface` (ordres en cellules de texte) ; `ecran_t1.lua` et `ecran_t2.lua` exécutent ces ordres. Une application n'appelle jamais le GPU.
+- `lib/usine.lua` lit et commande ; `lib/vue.lua` donne la même interface pour un relevé local, distant ou global ; `lib/reseau.lua` échange les relevés, relus par `donnees.lire` (jamais `load` sur un contenu reçu).
+- `lib/bureau.lua` : fenêtres, dialogues, entrées. `lib/widgets.lua` : grille et dispositions.
+- Textes : `L("français")`, traduits dans `usr/langues/en.lua` (un test signale les oublis).
+- `tests/sim.lua` imite l'API du mod de façon stricte. Toute nouvelle méthode du mod s'y ajoute après lecture de son code C++. L'accueil est fait de widgets : un fichier Lua par widget, avec `lire` et `dessiner` séparés, sans accès au GPU (PRD, WID-1 à WID-10).
 
 ## Livrables
 
