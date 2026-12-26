@@ -26,7 +26,7 @@ if (!enfant) {
   const disque = {};
   for (const p of parcourir(path.join(racine, 'disque'))) disque['/' + path.relative(path.join(racine, 'disque'), p).replace(/\\/g, '/')] = fs.readFileSync(p, 'utf8');
   const autres = {};
-  for (const d of ['eeprom', 'tests', 'docs']) for (const p of parcourir(path.join(racine, d)).filter((q) => /\.(lua|md)$/.test(q))) autres[path.relative(racine, p).replace(/\\/g, '/')] = fs.readFileSync(p, 'utf8');
+  for (const d of ['eeprom', 'tests', 'docs', 'simulateur']) for (const p of parcourir(path.join(racine, d)).filter((q) => /\.(lua|md)$/.test(q))) autres[path.relative(racine, p).replace(/\\/g, '/')] = fs.readFileSync(p, 'utf8');
   lua.global.set('_js_noms', (q) => Object.keys(q === 'disque' ? disque : autres).join('\n'));
   lua.global.set('_js_lire', (q, n) => (q === 'disque' ? disque : autres)[n]);
   lua.global.set('_js_ecrire', (n, t) => { fs.mkdirSync(sortie, { recursive: true }); fs.writeFileSync(path.join(sortie, n), t); });

@@ -12,6 +12,7 @@ Dans `outils/` (après `npm install`) :
 
 - `node tester.js` : tous les tests ; `node tester.js "réseau"` : ceux dont le nom contient ce texte.
 - `sh capturer.sh` : convertit en PNG les images produites par les tests (`outils/sortie/`).
+- `node simulateur.js` : assemble le simulateur interactif (`simulateur/`) dans `outils/sortie/simulateur/index.html`. À relancer puis republier dans son artefact après un changement dans `disque/`, `eeprom/` ou `tests/sim.lua`.
 - `node manifeste.js` : à relancer après toute modification dans `disque/`, sinon un test échoue.
 
 - `PRODUCT.md` : vérité produit (utilisateurs, contraintes, principes).
@@ -51,6 +52,7 @@ FicsitOS est écrit en Lua et tourne dans Satisfactory, sur un ordinateur du mod
 
 Tout design et tout rapport est aussi mis dans un artefact Claude, en plus du fichier du dépôt. Mettre à jour l'artefact existant plutôt qu'en créer un autre, et relire l'artefact avant : il a pu être modifié à la main.
 
+- Simulateur interactif (`simulateur/`) : https://claude.ai/artifact/FPJmRQNn5F1DqogHQDRjTd
 - PRD (`docs/PRD.md`) : https://claude.ai/artifact/58BrsphwqXfaX85crRr4yR
 - Plan de travail (`docs/PLAN.md`) : https://claude.ai/artifact/8uexWYAPzG5r6gGvAeUpQF
 - Design (`DESIGN.md`, `docs/design/`) : https://claude.ai/artifact/2S11v1DsyohXReQqq2Wxd3

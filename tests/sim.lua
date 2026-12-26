@@ -232,23 +232,37 @@ Ordi.__index = Ordi
 function Sim.ordi(o)
   o = setmetatable(o or {}, Ordi)
   o.disques = o.disques or { ["D1-" .. #Sim.ordis] = { f = o.disque or {} } }
-  o.pci = {}
-  if o.gpu then o.g = Sim.objet(o.gpu == "T1" and "GPUT1" or "FINComputerGPUT2", { W = o.W or 1440, H = o.H or 900, w = 120, h = 30, images = 0, tampon = {}, av = { 1, 1, 1 }, ar = { 0, 0, 0 } }); o.pci[#o.pci + 1] = o.g end
-  if o.gpu == "T1" then grille(brut[o.g]) end
-  if o.ecran ~= false then o.pci[#o.pci + 1] = Sim.objet("FINComputerScreen") end
-  if o.reseau then o.carte = Sim.objet("NetworkCard", { id = "CARTE-" .. #Sim.ordis, ports = {}, ordi = o }); o.pci[#o.pci + 1] = o.carte end
-  if o.internet then o.pci[#o.pci + 1] = Sim.objet("FINInternetCard") end
+  if o.reseau then o.carte = Sim.objet("NetworkCard", { id = "CARTE-" .. #Sim.ordis, ports = {}, ordi = o }) end
+  o:monter()
   o.acteurs = o.acteurs or {}
   o.memoire = o.memoire or { 300000, 1000000 }
   o.demarrages = 0
   Sim.ordis[#Sim.ordis + 1] = o
   return o
 end
+-- Installe les cartes ; à rappeler, ordinateur éteint, après un changement de o.gpu.
+function Ordi:monter()
+  local o = self
+  o.pci = {}
+  if o.gpu then o.g = Sim.objet(o.gpu == "T1" and "GPUT1" or "FINComputerGPUT2", { W = o.W or 1440, H = o.H or 900, w = 120, h = 30, images = 0, tampon = {}, av = { 1, 1, 1 }, ar = { 0, 0, 0 } }); o.pci[#o.pci + 1] = o.g end
+  if o.gpu == "T1" then grille(brut[o.g]) end
+  if o.ecran ~= false then o.pci[#o.pci + 1] = Sim.objet("FINComputerScreen") end
+  if o.carte then o.pci[#o.pci + 1] = o.carte end
+  if o.internet then o.pci[#o.pci + 1] = Sim.objet("FINInternetCard") end
+end
 function Ordi:signal(...)
   if #self.file < 1000 then self.file[#self.file + 1] = table.pack(...) else self.perdus = (self.perdus or 0) + 1 end
 end
 
 local RESET = {}
+-- Une boucle sans fin fige l'ordinateur en jeu. Ici, on l'arrête au bout de Sim.limite secondes réelles.
+Sim.limite = 3
+local function surveiller(o, co)
+  debug.sethook(co, function()
+    if os.clock() - (Sim.debut or os.clock()) > Sim.limite then o.fige = true error("ordinateur figé par une boucle sans fin", 0) end
+  end, "", 100000)
+  return co
+end
 function Ordi:env()
   local o = self
   local E = {}
@@ -258,7 +272,7 @@ function Ordi:env()
   E._G = E
   E._VERSION = _VERSION
   E.debug = { traceback = debug.traceback, getinfo = debug.getinfo, log = function() end }
-  E.coroutine = { create = coroutine.create, resume = coroutine.resume, yield = coroutine.yield, status = coroutine.status, running = coroutine.running, isyieldable = coroutine.isyieldable }
+  E.coroutine = { create = function(f) return surveiller(o, coroutine.create(f)) end, resume = coroutine.resume, yield = coroutine.yield, status = coroutine.status, running = coroutine.running, isyieldable = coroutine.isyieldable }
   E.load = function(c, n, m, e) return load(c, n, m, e or E) end
   E.print = function(...) o.sortie = table.concat({ ... }, " ") end
   E.filesystem = fs_neuf(o)
@@ -266,7 +280,7 @@ function Ordi:env()
   o.journal = journal
   E.computer = {
     millis = function() return math.floor(Sim.t * 1000) end,
-    magicTime = function() return 1798300800 + math.floor(Sim.t), "", "" end,
+    magicTime = function() return (Sim.epoque or 1798300800) + math.floor(Sim.t), "", "" end,
     getMemory = function() return o.memoire[1], o.memoire[2] end,
     log = function(v, m) entier(v, "verbosité"); verif(v >= 0 and v <= 4, "verbosité"); journal[#journal + 1] = m end,
     beep = function() end, reset = function() o.reset = true end, stop = function() o.actif = false error(RESET) end,
@@ -310,11 +324,11 @@ function Ordi:env()
 end
 
 function Ordi:allumer()
-  self.file, self.reset, self.mort, self.actif, self.erreur = {}, false, false, true, nil
+  self.file, self.reset, self.mort, self.actif, self.erreur, self.fige = {}, false, false, true, nil, false
   self.demarrages = self.demarrages + 1
   self.G = self:env()
   local f = assert(load(self.eeprom, "=eeprom", "t", self.G))
-  self.co = coroutine.create(f)
+  self.co = surveiller(self, coroutine.create(f))
   self.reveil = Sim.t
 end
 function Ordi:eteindre() self.actif = false end
@@ -334,8 +348,10 @@ function Sim.avancer(s)
     if prochain > Sim.t then Sim.t = prochain end
     for _, o in ipairs(Sim.ordis) do
       if o.actif and (o.reveil <= Sim.t or o.file[1]) then
+        Sim.debut = os.clock()
         local ok, q, d = coroutine.resume(o.co)
-        if o.mort then o.actif = false
+        if o.fige then o.actif = false; o.erreur = "ordinateur figé par une boucle sans fin"
+        elseif o.mort then o.actif = false
         elseif o.reset then o:allumer()
         elseif not ok then
           if q ~= RESET then o.erreur = type(q) == "string" and q or tostring(q); o.actif = false end

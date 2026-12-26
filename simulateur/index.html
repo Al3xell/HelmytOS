@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Simulateur FicsitOS</title>
+<meta name="claude:search" content="Simulateur interactif de FicsitOS, un système d'exploitation en Lua pour les ordinateurs du mod FicsIt-Networks de Satisfactory. On utilise l'écran à la souris et au clavier, et on provoque des pannes dans une usine fictive : fusible, matière coupée, sortie bloquée, mise à jour cassée. Écran cyan dans un poste de contrôle gris et orange. Autres noms : émulateur, bac à sable, démo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&family=Fira+Code&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5d3ce,#1d1c1a);--ink:light-dark(#1b1a18,#efece6);--doux:light-dark(#55524c,#aaa59b);--pan:light-dark(#e6e4df,#292724);--trait:light-dark(#b3afa7,#45423d);--or:#f58a3c;--boitier:light-dark(#34322f,#100f0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--or);color:#1b1a18;padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+h1{font:600 30px/1.05 "Barlow Condensed",Barlow,sans-serif;margin:0}
+header p{margin:0;font-size:15px}
+h2{font:600 22px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:0 0 10px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px;max-width:1800px;margin:auto}
+@media(min-width:1120px){main{grid-template-columns:minmax(0,1fr) 380px;align-items:start}}
+button,select{font:inherit;color:inherit;background:var(--pan);border:1px solid var(--trait);border-radius:4px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.rang{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.boitier{background:var(--boitier);padding:14px;border-radius:10px;margin:10px 0;position:relative}
+.boitier:focus-within{box-shadow:0 0 0 3px var(--or)}
+.boitier:fullscreen{margin:0;border-radius:0;display:grid;place-items:center;padding:0}
+canvas{display:block;width:100%;background:#06141c;cursor:crosshair;touch-action:manipulation}
+#saisie{position:absolute;left:14px;bottom:14px;width:2px;height:20px;opacity:0;border:0;padding:0;resize:none;font-size:16px;pointer-events:none}
+#voile{position:absolute;inset:14px;background:#06141ce8;color:#d6f3f8;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px}
+#voile[hidden]{display:none}
+#voile button{background:#5fe0f5;color:#06141c;border:0}
+.aide{color:var(--doux);font-size:15px;margin:8px 0 0;max-width:75ch}
+section{background:var(--pan);border-radius:8px;padding:16px;margin-bottom:16px}
+.ligne{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--trait)}
+#usine{margin:16px 0 0}
+#machines{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0 24px}
+.ligne span:nth-child(2){font-variant-numeric:tabular-nums}
+.ligne .rang{grid-column:1/-1}
+.ligne button{min-height:36px;padding:2px 10px;font-size:15px}
+.ligne small{color:var(--doux);font-size:14px;grid-column:1/-1}
+.mal{font-weight:600}.mal::before{content:"! "}
+label{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-top:12px}
+input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:var(--or)}
+summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:600}
+details li{margin:0 0 8px}
+ol{padding-left:20px;margin:0}
+kbd{font:14px "Fira Code",monospace;border:1px solid var(--trait);border-radius:3px;padding:0 5px}
+code{font:14px "Fira Code",monospace;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><h1>Simulateur FicsitOS</h1><p>Le vrai code de l'OS, avec un mod imité et une usine fictive.</p></header>
+<main>
+<div>
+  <div class="rang" id="postes" role="tablist" aria-label="Ordinateur affiché"></div>
+  <div class="boitier" id="boitier">
+    <canvas id="ecran" width="960" height="600" aria-label="Écran de l'ordinateur"></canvas>
+    <textarea id="saisie" aria-label="Clavier de l'ordinateur" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+    <div id="voile"><span id="message">Chargement du moteur Lua…</span><button id="rallumer" hidden>Allumer</button></div>
+  </div>
+  <div class="rang" id="raccourcis"></div>
+  <p class="aide">Cliquez sur l'écran pour lui donner le clavier, <kbd>Échap</kbd> pour le quitter, comme en jeu. Si votre navigateur garde un raccourci pour lui, utilisez les boutons ci-dessus.</p>
+  <section id="usine">
+    <h2 id="titreUsine">Usine</h2>
+    <div class="rang" id="commandes"></div>
+    <label for="capacite">Capacité électrique <span id="vCapacite"></span><input type="range" id="capacite" min="10" max="200" step="5" value="60"></label>
+    <details open><summary>Machines</summary><div id="machines"></div></details>
+  </section>
+</div>
+<div>
+  <section>
+    <h2>À essayer</h2>
+    <ol id="essais"></ol>
+  </section>
+  <section>
+    <h2>Ordinateur</h2>
+    <div class="rang" id="ordinateur"></div>
+    <label for="taille">Écran<select id="taille"><option value="auto">Adapté à la page</option><option value="1440x900">1440 × 900</option><option value="1920x1080">Mural, 1920 × 1080</option></select></label>
+    <label for="memoire">Mémoire utilisée <span id="vMemoire"></span><input type="range" id="memoire" min="0" max="98" value="0"></label>
+    <p class="aide">À zéro, la mémoire est estimée d'après les applications ouvertes. La vraie consommation se mesure seulement en jeu.</p>
+  </section>
+</div>
+</main>
+<script src="lua.js"></script>
+<script src="os.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
