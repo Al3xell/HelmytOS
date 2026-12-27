@@ -1,6 +1,7 @@
 {
   "name": "ficsitos-outils",
   "private": true,
+  "license": "GPL-3.0-only",
   "description": "Simulateur et tests de FicsitOS, hors du jeu",
   "scripts": { "test": "node tester.js" },
   "dependencies": { "wasmoon": "1.16.0" }

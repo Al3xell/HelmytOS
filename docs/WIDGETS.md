@@ -88,3 +88,7 @@ end
 ```
 
 `f.salir()` demande un nouveau dessin, `f.fermer()` ferme la fenêtre. `app.signaux = { usine = true }` redessine à chaque relevé. La même application fonctionne sur T1 et T2.
+
+## Licence de vos créations
+
+Vous choisissez la licence de vos widgets, scripts et applications, tant qu'ils ne reprennent pas de code de FicsitOS. Les exemples de ce guide sont libres de tout usage. Détail : [exception à la GPL](../EXCEPTION-WIDGETS.md).

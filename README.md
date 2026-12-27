@@ -20,3 +20,9 @@ cd outils
 npm install
 npm test
 ```
+
+## Licence
+
+Copyright (C) 2026 Al3xell. FicsitOS est un logiciel libre, distribué sans garantie sous la [GPL, version 3 uniquement](LICENSE) (`GPL-3.0-only`) : une version modifiée qui est distribuée doit rester sous cette licence.
+
+Vos propres widgets, scripts et applications peuvent avoir la licence de votre choix : voir [l'exception](EXCEPTION-WIDGETS.md).

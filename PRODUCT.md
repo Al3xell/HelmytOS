@@ -40,7 +40,8 @@ L'OS tourne dans l'usine qu'il pilote, sur un ordinateur construit en jeu et rel
 - GPU T1 : grille de caractères, une couleur de texte et une de fond par cellule.
 - Dépassement de mémoire : l'ordinateur plante. Boucle sans fin : il reste figé.
 - Interface en français et en anglais.
-- Non décidé : licence, compte GitHub hébergeant les versions, multijoueur.
+- Licence : `GPL-3.0-only`, avec une exception pour les widgets, scripts et applications des joueurs.
+- Non décidé : compte GitHub hébergeant les versions, multijoueur.
 
 ## Brand Commitments
 

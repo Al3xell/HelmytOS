@@ -160,6 +160,7 @@ Chaque ordinateur, ou nœud, fait tourner un FicsitOS complet et gère sa zone. 
 - **Architecture :** le service usine fournit les données de la même façon, qu'elles soient locales ou reçues d'un autre nœud. C'est à prévoir dès le socle.
 - **Widgets :** `lire` et `dessiner` sont séparés. L'OS choisit le rythme de lecture, partage les mesures entre widgets et ne redessine que si une valeur change. Un widget ne reçoit jamais le GPU, seulement une zone de dessin limitée à sa case.
 - **Couches :** noyau, rendu T1/T2 derrière une interface commune, services (usine, alertes, réglages), applications. Aucune application n'appelle le GPU directement.
+- **Licence :** `GPL-3.0-only`. Une exception laisse aux auteurs de widgets, scripts et applications le choix de leur licence (`LICENSE`, `EXCEPTION-WIDGETS.md`).
 
 ## 8. Risques et points à vérifier en jeu
 
@@ -192,5 +193,4 @@ Chaque ordinateur, ou nœud, fait tourner un FicsitOS complet et gère sa zone. 
 ## 10. Décisions ouvertes
 
 - Compte et dépôt GitHub publics (nécessaires à SYS-2).
-- Licence.
 - Support du multijoueur en v1.
