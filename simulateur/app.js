@@ -2,7 +2,7 @@
 {
 const $ = (i) => document.getElementById(i);
 const NOMS = ['Accueil', 'Fonderie', 'Pétrole'];
-const CLE = 'ficsitos-simulateur-1';
+const CLE = 'helmytos-simulateur-1';
 const toile = $('ecran'), saisie = $('saisie');
 let pont, ici = 0, etat = null, image = null, W = 960, H = 600, plante = null;
 

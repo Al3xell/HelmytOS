@@ -20,7 +20,7 @@ function Disque(ajouts)
   for p, s in pairs(ajouts or {}) do mettre(p, s) end
   return f
 end
-local EEPROM = SOURCES["eeprom/ficsitos.lua"]
+local EEPROM = SOURCES["eeprom/helmytos.lua"]
 local function demarrer(gpu, o)
   o = o or {}
   local u = o.usine or Sim.usine()

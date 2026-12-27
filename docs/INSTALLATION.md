@@ -1,4 +1,4 @@
-# Installer FicsitOS
+# Installer HelmytOS
 
 > Version 0.1.0, testée seulement au simulateur. Faites une copie de votre sauvegarde avant de l'essayer.
 
@@ -17,15 +17,15 @@ Reliez ensuite vos machines à l'ordinateur avec des câbles réseau.
 1. Allumez l'ordinateur une fois avec son disque, puis sauvegardez la partie et quittez.
 2. Ouvrez `%LocalAppData%\FactoryGame\Saved\SaveGames\Computers`. Chaque dossier est un disque, nommé par son identifiant. Si vous en avez plusieurs, le dernier modifié est en général le bon.
 3. Copiez-y **le contenu** du dossier `disque` : `boot`, `bin`, `lib` et `usr` doivent être à la racine.
-4. En jeu, collez `eeprom/ficsitos.lua` dans l'EEPROM et allumez.
+4. En jeu, collez `eeprom/helmytos.lua` dans l'EEPROM et allumez.
 
-Si l'écran affiche « FicsitOS n'est pas sur ce disque », les fichiers sont dans un autre dossier.
+Si l'écran affiche « HelmytOS n'est pas sur ce disque », les fichiers sont dans un autre dossier.
 
 ## Par Internet Card
 
 Pas encore disponible : le projet n'a pas d'adresse publique. Quand il en aura une :
 
-1. Dans `eeprom/ficsitos.lua`, remplacez `local ADRESSE = ""` par l'adresse du dossier du projet, terminée par `/`.
+1. Dans `eeprom/helmytos.lua`, remplacez `local ADRESSE = ""` par l'adresse du dossier du projet, terminée par `/`.
 2. Ajoutez une Internet Card et allumez : l'OS propose de s'installer.
 
 ## Mettre à jour

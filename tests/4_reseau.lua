@@ -1,5 +1,5 @@
 local test, egal, demarrer, voit, voit_pas, sain, image = T.test, T.egal, T.demarrer, T.voit, T.voit_pas, T.sain, T.image
-local function nomme(n, z) return { ["/etc/ficsitos.conf"] = ('{ nom = "%s", zone = "%s" }'):format(n, z) } end
+local function nomme(n, z) return { ["/etc/helmytos.conf"] = ('{ nom = "%s", zone = "%s" }'):format(n, z) } end
 local function trois(pertes)
   local a = demarrer("T2", { reseau = true, fichiers = nomme("Accueil", "base") })
   local b = demarrer("T1", { reseau = true, fichiers = nomme("Fonderie", "nord") })

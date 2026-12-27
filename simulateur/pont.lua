@@ -141,7 +141,7 @@ local function disque(i, sauve, decalage)
     f[p] = s
   end
   for p, s in pairs(DISQUE) do mettre(p, s) end
-  mettre("/etc/ficsitos.conf", ('{ nom = "%s", zone = "%s", decalage = %s, adresse_maj = "https://depot.exemple" }'):format(NOMS[i][1], NOMS[i][2], decalage))
+  mettre("/etc/helmytos.conf", ('{ nom = "%s", zone = "%s", decalage = %s, adresse_maj = "https://depot.exemple" }'):format(NOMS[i][1], NOMS[i][2], decalage))
   -- Accueil et Fonderie sont déjà associés ; Pétrole reste à associer.
   if i == 1 then mettre("/etc/noeuds.conf", '{ ["CARTE-1"] = { nom = "Fonderie", zone = "nord" } }') end
   if i == 2 then mettre("/etc/noeuds.conf", '{ ["CARTE-0"] = { nom = "Accueil", zone = "base" } }') end

@@ -22,7 +22,7 @@ Dans `outils/` (après `npm install`) :
 
 ## Cible d'exécution
 
-FicsitOS est écrit en Lua et tourne dans Satisfactory, sur un ordinateur du mod FicsIt-Networks (référence lue : 1.3.0). Ce n'est pas un environnement Lua standard : bibliothèques `math`, `table`, `string` et une partie de `debug`, plus les API du mod (`computer`, `component`, `event`, `filesystem`, `future`, `classes`, `structs`).
+HelmytOS est écrit en Lua et tourne dans Satisfactory, sur un ordinateur du mod FicsIt-Networks (référence lue : 1.3.0). Ce n'est pas un environnement Lua standard : bibliothèques `math`, `table`, `string` et une partie de `debug`, plus les API du mod (`computer`, `component`, `event`, `filesystem`, `future`, `classes`, `structs`).
 
 - Documentation : https://docs.ficsit.app/ficsit-networks/latest/index.html
 - Source du mod : https://github.com/Panakotta00/FicsIt-Networks (`docs/modules/ROOT/pages/reflection/classes/` pour les signatures exactes). En cas de désaccord avec la documentation, vérifier le code C++.
@@ -40,7 +40,7 @@ FicsitOS est écrit en Lua et tourne dans Satisfactory, sur un ordinateur du mod
 
 ## Architecture
 
-- `eeprom/ficsitos.lua` monte le disque, installe ou restaure une version, puis lance `disque/boot/init.lua`, qui fournit `require` et `charger`.
+- `eeprom/helmytos.lua` monte le disque, installe ou restaure une version, puis lance `disque/boot/init.lua`, qui fournit `require` et `charger`.
 - `lib/systeme.lua` assemble tout (globale `systeme`) et contient la boucle principale. `lib/noyau.lua` : processus, coroutines, isolation des erreurs.
 - Rendu : les applications remplissent une `surface` (ordres en cellules de texte) ; `ecran_t1.lua` et `ecran_t2.lua` exécutent ces ordres. Une application n'appelle jamais le GPU.
 - `lib/usine.lua` lit et commande ; `lib/vue.lua` donne la même interface pour un relevé local, distant ou global ; `lib/reseau.lua` échange les relevés, relus par `donnees.lire` (jamais `load` sur un contenu reçu).

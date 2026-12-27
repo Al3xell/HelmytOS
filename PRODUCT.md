@@ -19,7 +19,7 @@ Lua, exécuté par le Lua Processor de FicsIt-Networks. Imposé par le mod.
 
 ## Product Purpose
 
-FicsitOS transforme un ordinateur FicsIt-Networks en poste de pilotage prêt à l'emploi. Réussite : un joueur sans code supervise et commande ses machines sans ouvrir l'éditeur Lua du jeu.
+HelmytOS transforme un ordinateur FicsIt-Networks en poste de pilotage prêt à l'emploi. Réussite : un joueur sans code supervise et commande ses machines sans ouvrir l'éditeur Lua du jeu.
 
 Modèle demandé par le porteur du projet : « un vrai OS comme linux ». Bureau, fenêtres, fichiers, processus et terminal ; l'usine se pilote depuis des applications.
 
@@ -41,11 +41,12 @@ L'OS tourne dans l'usine qu'il pilote, sur un ordinateur construit en jeu et rel
 - Dépassement de mémoire : l'ordinateur plante. Boucle sans fin : il reste figé.
 - Interface en français et en anglais.
 - Licence : `GPL-3.0-only`, avec une exception pour les widgets, scripts et applications des joueurs.
-- Non décidé : compte GitHub hébergeant les versions, multijoueur.
+- Dépôt GitHub public : `Al3xell/HelmytOS`.
+- Non décidé : multijoueur.
 
 ## Brand Commitments
 
-Nom : FicsitOS. Aucun logo ni charte existants.
+Nom : HelmytOS, toujours écrit sous cette forme complète. Il se lit « helm it » (prends la barre) et « helmet » (le casque du pionnier). Aucun logo ni charte existants.
 
 ## Evidence on Hand
 

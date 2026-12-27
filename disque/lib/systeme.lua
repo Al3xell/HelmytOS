@@ -14,7 +14,7 @@ local DEFAUTS = {
   langue = "fr", nom = "Ordinateur", zone = "", affichage = "poste", taille = 12, taille_murale = 20,
   decalage = 0, seuil_prod = 0.8, disposition = "accueil", ecran = "", adresse_maj = "",
 }
-local CHEMIN = "/etc/ficsitos.conf"
+local CHEMIN = "/etc/helmytos.conf"
 local mode_dispo
 
 function M.heure()
@@ -171,7 +171,7 @@ function M.preparer()
   L.choisir(M.reglages.langue)
   appliquer()
   ouvrir_ecran()
-  J.noter("systeme", "FicsitOS " .. M.version .. (M.ecran.riche and ", écran T2" or ", écran T1"))
+  J.noter("systeme", "HelmytOS " .. M.version .. (M.ecran.riche and ", écran T2" or ", écran T1"))
   if not lus and err ~= "absent" then J.noter("alerte", "réglages illisibles : " .. tostring(err)) end
 
   Us.distants = R.releves

@@ -8,7 +8,7 @@ function M.noter(niveau, texte)
   M.lignes[#M.lignes + 1] = l
   if #M.lignes > 200 then table.remove(M.lignes, 1) end
   if #M.attente < 200 then M.attente[#M.attente + 1] = l end
-  pcall(computer.log, niveau == "erreur" and 3 or niveau == "alerte" and 2 or 1, "[FicsitOS] " .. tostring(texte))
+  pcall(computer.log, niveau == "erreur" and 3 or niveau == "alerte" and 2 or 1, "[HelmytOS] " .. tostring(texte))
 end
 
 function M.vider()

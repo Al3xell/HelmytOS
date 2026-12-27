@@ -1,11 +1,11 @@
 ---
-name: FicsitOS
+name: HelmytOS
 description: Bureau Linux en mosaïque, style futuriste holographique, pour écrans en jeu
 ---
 
 <!-- SEED: established with the user before implementation; re-run /impeccable document once there's code to capture the actual tokens and components. -->
 
-# Design System: FicsitOS
+# Design System: HelmytOS
 
 ## Overview
 

@@ -9,7 +9,7 @@ fichier 1406 1913370561 usr/apps/stocks.lua
 fichier 1443 1379196619 bin/aide.lua
 fichier 16163 3321116215 lib/bureau.lua
 fichier 1693 662961716 usr/apps/processus.lua
-fichier 18180 176162639 usr/langues/en.lua
+fichier 18180 2595882865 usr/langues/en.lua
 fichier 182 960576367 bin/mkdir.lua
 fichier 1865 1554131135 usr/widgets/noyau.lua
 fichier 193 1112621183 bin/kill.lua
@@ -22,7 +22,7 @@ fichier 246 1960332949 bin/journal.lua
 fichier 254 1451118590 bin/cd.lua
 fichier 2634 2690201844 usr/apps/fichiers.lua
 fichier 2838 1807368473 lib/util.lua
-fichier 2885 3453580155 usr/apps/terminal.lua
+fichier 2885 3620107148 usr/apps/terminal.lua
 fichier 2887 2480563860 lib/ecran_t1.lua
 fichier 301 1844142201 usr/widgets/horloge.lua
 fichier 3163 1785969887 lib/elements.lua
@@ -73,6 +73,6 @@ fichier 914 1255479188 usr/widgets/alertes.lua
 fichier 919 2085424099 lib/clavier.lua
 fichier 921 861544080 usr/widgets/energie.lua
 fichier 925 3472694576 usr/widgets/reseau.lua
-fichier 927 2663587473 lib/journal.lua
-fichier 9359 3322579999 lib/systeme.lua
+fichier 927 3086360226 lib/journal.lua
+fichier 9359 2450689089 lib/systeme.lua
 fichier 944 281223043 usr/widgets/production.lua

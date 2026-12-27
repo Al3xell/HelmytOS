@@ -1,4 +1,4 @@
-// Lance les tests de FicsitOS hors du jeu : node tester.js [filtre sur le nom du test]
+// Lance les tests de HelmytOS hors du jeu : node tester.js [filtre sur le nom du test]
 // Chaque fichier de tests/ tourne dans son propre processus, en parallèle.
 const fs = require('fs'), path = require('path');
 const { LuaFactory } = require('wasmoon');
@@ -11,13 +11,13 @@ function parcourir(d, r = []) {
   }
   return r;
 }
-const enfant = process.env.FICSITOS_FICHIER;
+const enfant = process.env.HELMYTOS_FICHIER;
 if (!enfant) {
   const { spawn } = require('child_process');
   const fichiers = fs.readdirSync(path.join(racine, 'tests')).filter((f) => /^\d.*\.lua$/.test(f)).sort();
   Promise.all(fichiers.map((f) => new Promise((fin) => {
     let s = '';
-    const p = spawn(process.execPath, [__filename, ...process.argv.slice(2)], { env: { ...process.env, FICSITOS_FICHIER: f } });
+    const p = spawn(process.execPath, [__filename, ...process.argv.slice(2)], { env: { ...process.env, HELMYTOS_FICHIER: f } });
     p.stdout.on('data', (d) => (s += d)); p.stderr.on('data', (d) => (s += d));
     p.on('close', (code) => { console.log('--- ' + f + '\n' + s.trimEnd()); fin(code); });
   }))).then((codes) => { const n = codes.filter(Boolean).length; console.log(n ? n + ' fichier(s) en échec' : 'Tout est bon'); process.exit(n ? 1 : 0); });

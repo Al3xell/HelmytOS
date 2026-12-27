@@ -1,4 +1,4 @@
--- FicsitOS : script de démarrage à coller dans l'EEPROM.
+-- HelmytOS : script de démarrage à coller dans l'EEPROM.
 -- Trouve le disque, termine ou annule une mise à jour coupée, puis lance l'OS.
 -- Installation par Internet Card : adresse du dossier du projet (se termine par /).
 local ADRESSE = ""
@@ -45,7 +45,7 @@ pcall(function()
 end)
 local function dire(...)
   local l = { ... }
-  computer.log(1, "[FicsitOS] " .. table.concat(l, " "))
+  computer.log(1, "[HelmytOS] " .. table.concat(l, " "))
   if not gpu or not ecran then return end
   pcall(function()
     if t2 then
@@ -93,12 +93,12 @@ local function installer()
   if not disques[1] then dire("Aucun disque.", "Placez un disque dur dans cet ordinateur, puis redémarrez-le.") return end
   local carte = computer.getPCIDevices(classes.FINInternetCard)[1]
   if ADRESSE == "" or not carte then
-    dire("FicsitOS n'est pas sur ce disque.",
+    dire("HelmytOS n'est pas sur ce disque.",
       ADRESSE == "" and "Copiez le contenu du dossier « disque » sur ce disque, puis redémarrez."
       or "Ajoutez une Internet Card, ou copiez les fichiers à la main, puis redémarrez.")
     return
   end
-  dire("FicsitOS n'est pas sur ce disque.", "Cliquez ou appuyez sur une touche pour l'installer.", "Disque : " .. disques[1])
+  dire("HelmytOS n'est pas sur ce disque.", "Cliquez ou appuyez sur une touche pour l'installer.", "Disque : " .. disques[1])
   if gpu then event.listen(gpu) end
   repeat local s = event.pull(1) until s == "OnMouseDown" or s == "OnKeyDown"
   fs.mount("/dev/" .. disques[1], "/")
@@ -114,7 +114,7 @@ local function installer()
   -- init.lua en dernier : une installation coupée recommence depuis le début.
   table.sort(liste, function(a, b) return (a[2] == "boot/init.lua" and 1 or 0) < (b[2] == "boot/init.lua" and 1 or 0) end)
   for i, f in ipairs(liste) do
-    dire("Installation de FicsitOS", i .. " / " .. #liste, f[2])
+    dire("Installation de HelmytOS", i .. " / " .. #liste, f[2])
     if f[2]:find("..", 1, true) then error("chemin refusé : " .. f[2], 0) end
     local d = prendre("disque/" .. f[2])
     if #d ~= f[1] then error("fichier incomplet : " .. f[2], 0) end
@@ -146,7 +146,7 @@ if not ok then
     relancer()
   end
   pcall(ecrire, "/var/log/arret.log", tostring(e))
-  local l = { "FicsitOS s'est arrêté.", "Redémarrez l'ordinateur. Détail dans /var/log/arret.log :" }
+  local l = { "HelmytOS s'est arrêté.", "Redémarrez l'ordinateur. Détail dans /var/log/arret.log :" }
   for x in tostring(e):gmatch("[^\n]+") do if #l < 14 then l[#l + 1] = x end end
   dire(table.unpack(l))
 end

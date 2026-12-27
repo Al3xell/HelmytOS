@@ -1,7 +1,7 @@
 local test, egal, demarrer, voit, voit_pas, sain, image = T.test, T.egal, T.demarrer, T.voit, T.voit_pas, T.sain, T.image
 local function d(o) return Sim.brut[o] end
 local function pres(a, b, m) if math.abs(a - b) > 0.01 then error((m or "") .. " attendu : " .. b .. ", reçu : " .. a, 2) end end
-local function nomme(n) return { ["/etc/ficsitos.conf"] = ('{ nom = "%s" }'):format(n) } end
+local function nomme(n) return { ["/etc/helmytos.conf"] = ('{ nom = "%s" }'):format(n) } end
 local function lier(a, b, na, nb)
   a.G.systeme.bureau.ouvrir("reseau"); b.G.systeme.bureau.ouvrir("reseau"); Sim.avancer(1)
   a:cliquer(nb); a:cliquer("Associer"); Sim.avancer(1); b:cliquer("! " .. na); b:cliquer("Accepter"); Sim.avancer(10)

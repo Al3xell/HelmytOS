@@ -5,7 +5,7 @@ primary_target: "docs/design/bureau.html"
 related_targets: []
 ---
 
-Scope: bureau FicsitOS (T2, 1440x900). Mode: operate. Voir PRODUCT.md et DESIGN.md.
+Scope: bureau HelmytOS (T2, 1440x900). Mode: operate. Voir PRODUCT.md et DESIGN.md.
 
 ## Direction contract
 

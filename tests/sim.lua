@@ -1,4 +1,4 @@
--- Simulateur de l'API FicsIt-Networks utilisée par FicsitOS. Il est volontairement strict :
+-- Simulateur de l'API FicsIt-Networks utilisée par HelmytOS. Il est volontairement strict :
 -- méthode inconnue, mauvais type ou appel sans ":" lèvent une erreur.
 local Sim = { t = 0, ordis = {}, monde = {}, hash = 1 }
 

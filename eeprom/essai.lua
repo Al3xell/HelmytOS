@@ -1,4 +1,4 @@
--- FicsitOS, lot 0 : essais à faire en jeu, avant ou sans l'OS.
+-- HelmytOS, lot 0 : essais à faire en jeu, avant ou sans l'OS.
 -- Collez ce script dans l'EEPROM. Chaque ligne donne un résultat : OK, NON ou une mesure.
 -- Rien n'est modifié dans l'usine. Un petit fichier est écrit puis effacé sur le disque.
 local lignes, gpu, t2, clics, touches = {}, nil, false, "aucun", "aucune"
@@ -45,13 +45,13 @@ noter("disque et accents", function()
     if n ~= "serial" then
       filesystem.mount("/dev/" .. n, "/")
       local s = "éàçœ … ─ █"
-      local f = filesystem.open("/essai-ficsitos.txt", "w")
+      local f = filesystem.open("/essai-helmytos.txt", "w")
       f:write(s) f:close()
-      f = filesystem.open("/essai-ficsitos.txt", "r")
+      f = filesystem.open("/essai-helmytos.txt", "r")
       local l = f:read(100) f:close()
-      filesystem.move("/essai-ficsitos.txt", "/essai-ficsitos-2.txt")
-      local bouge = filesystem.exists("/essai-ficsitos-2.txt") and not filesystem.exists("/essai-ficsitos.txt")
-      filesystem.remove("/essai-ficsitos-2.txt", false)
+      filesystem.move("/essai-helmytos.txt", "/essai-helmytos-2.txt")
+      local bouge = filesystem.exists("/essai-helmytos-2.txt") and not filesystem.exists("/essai-helmytos.txt")
+      filesystem.remove("/essai-helmytos-2.txt", false)
       if l ~= s then error("texte différent", 0) end
       if not bouge then error("déplacement refusé", 0) end
       return n:sub(1, 8)

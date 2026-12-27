@@ -107,7 +107,7 @@ return {
   ["Fermer sans enregistrer ? Les changements seront perdus."] = "Close without saving? Changes will be lost.",
   ["Fichier abîmé : %s"] = "Damaged file: %s",
   ["Fichiers"] = "Files",
-  ["FicsitOS %s. Tapez « aide » pour la liste des commandes."] = "FicsitOS %s. Type \"aide\" for the list of commands.",
+  ["HelmytOS %s. Tapez « aide » pour la liste des commandes."] = "HelmytOS %s. Type \"aide\" for the list of commands.",
   ["Fusible"] = "Fuse",
   ["Fusible sauté"] = "Fuse blown",
   ["Groupe"] = "Group",

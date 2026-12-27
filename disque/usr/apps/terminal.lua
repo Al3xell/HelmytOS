@@ -59,7 +59,7 @@ return function(f, args)
   end
   function a:molette(d) defile = math.max(0, defile + (d > 0 and 3 or -3)) end
   function a:fin() if tache then systeme.noyau.tuer(tache.pid) end end
-  ecrire(L("FicsitOS %s. Tapez « aide » pour la liste des commandes.", systeme.version), "actif")
+  ecrire(L("HelmytOS %s. Tapez « aide » pour la liste des commandes.", systeme.version), "actif")
   if args.commande then lancer(args.commande) end
   return a
 end

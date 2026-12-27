@@ -1,4 +1,4 @@
-# PRD : FicsitOS
+# PRD : HelmytOS
 
 Statut : brouillon v0.1, 26 décembre 2026. Contexte produit : [PRODUCT.md](PRODUCT.md).
 Référence technique : FicsIt-Networks 1.3.0, dépôt lu le 26 décembre 2026.
@@ -40,7 +40,7 @@ Hors v1 : boutique d'applications, plusieurs utilisateurs avec droits, pilotage 
 
 P0 = indispensable à la v1. P1 = souhaité, peut suivre.
 
-FicsitOS se comporte comme un vrai système d'exploitation, sur le modèle d'un Linux de bureau : processus, arborescence de fichiers, shell, fenêtres. La supervision et le contrôle de l'usine sont des applications de cet OS, pas son écran unique.
+HelmytOS se comporte comme un vrai système d'exploitation, sur le modèle d'un Linux de bureau : processus, arborescence de fichiers, shell, fenêtres. La supervision et le contrôle de l'usine sont des applications de cet OS, pas son écran unique.
 
 ### Système
 - **SYS-1 (P0)** Le script EEPROM trouve le disque, le monte et lance l'OS ; sans OS sur le disque, il propose l'installation.
@@ -117,7 +117,7 @@ Limite : une machine sans recette, comme une foreuse, n'entre pas dans le calcul
 - **CTL-6 (P1)** Règles de tri pour les splitters programmables.
 
 ### Réseau d'ordinateurs
-Chaque ordinateur, ou nœud, fait tourner un FicsitOS complet et gère sa zone. Il continue seul si les autres s'arrêtent. Tout nœud associé peut afficher la vue globale.
+Chaque ordinateur, ou nœud, fait tourner un HelmytOS complet et gère sa zone. Il continue seul si les autres s'arrêtent. Tout nœud associé peut afficher la vue globale.
 
 - **NET-1 (P0)** Chaque nœud a un nom et une zone choisis par le joueur, et trouve les autres nœuds sur le réseau.
 - **NET-2 (P0)** Association explicite : un nœud n'échange des données qu'avec les nœuds acceptés par le joueur.
@@ -161,6 +161,7 @@ Chaque ordinateur, ou nœud, fait tourner un FicsitOS complet et gère sa zone. 
 - **Widgets :** `lire` et `dessiner` sont séparés. L'OS choisit le rythme de lecture, partage les mesures entre widgets et ne redessine que si une valeur change. Un widget ne reçoit jamais le GPU, seulement une zone de dessin limitée à sa case.
 - **Couches :** noyau, rendu T1/T2 derrière une interface commune, services (usine, alertes, réglages), applications. Aucune application n'appelle le GPU directement.
 - **Licence :** `GPL-3.0-only`. Une exception laisse aux auteurs de widgets, scripts et applications le choix de leur licence (`LICENSE`, `EXCEPTION-WIDGETS.md`).
+- **Dépôt public :** `Al3xell/HelmytOS`, d'où les versions sont téléchargées (SYS-2).
 
 ## 8. Risques et points à vérifier en jeu
 
@@ -192,5 +193,4 @@ Chaque ordinateur, ou nœud, fait tourner un FicsitOS complet et gère sa zone. 
 
 ## 10. Décisions ouvertes
 
-- Compte et dépôt GitHub publics (nécessaires à SYS-2).
 - Support du multijoueur en v1.

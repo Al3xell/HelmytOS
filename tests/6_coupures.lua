@@ -15,7 +15,7 @@ local function depot(version, change)
   Sim.web = function(u) local p = u:match("^https://depot/disque(/.*)$"); return p and f[p] end
   return f
 end
-local CONF = { ["/etc/ficsitos.conf"] = '{ adresse_maj = "https://depot", nom = "Base" }' }
+local CONF = { ["/etc/helmytos.conf"] = '{ adresse_maj = "https://depot", nom = "Base" }' }
 local function maj(p, c) p:touche("t", 16); p:taper(c or "maj"); p:touche("entree") end
 test("mise à jour coupée à n'importe quel moment", function()
   depot("9.9.9")

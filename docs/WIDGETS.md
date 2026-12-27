@@ -91,4 +91,4 @@ end
 
 ## Licence de vos créations
 
-Vous choisissez la licence de vos widgets, scripts et applications, tant qu'ils ne reprennent pas de code de FicsitOS. Les exemples de ce guide sont libres de tout usage. Détail : [exception à la GPL](../EXCEPTION-WIDGETS.md).
+Vous choisissez la licence de vos widgets, scripts et applications, tant qu'ils ne reprennent pas de code de HelmytOS. Les exemples de ce guide sont libres de tout usage. Détail : [exception à la GPL](../EXCEPTION-WIDGETS.md).

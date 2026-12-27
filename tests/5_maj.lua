@@ -15,7 +15,7 @@ local function depot(version, change)
   Sim.web = function(u) local p = u:match("^https://depot/disque(/.*)$"); return p and f[p] end
   return f
 end
-local CONF = { ["/etc/ficsitos.conf"] = '{ adresse_maj = "https://depot", nom = "Base" }' }
+local CONF = { ["/etc/helmytos.conf"] = '{ adresse_maj = "https://depot", nom = "Base" }' }
 local function maj(p, c) p:touche("t", 16); p:taper(c or "maj"); p:touche("entree") end
 test("mise à jour réussie, puis retour en arrière", function()
   depot("9.9.9"); local p = demarrer("T2", { internet = true, fichiers = CONF })
@@ -29,7 +29,7 @@ end)
 test("téléchargement abîmé : rien ne change", function()
   local f = depot("9.9.9"); f["/lib/util.lua"] = f["/lib/util.lua"]:sub(1, -2) .. " "
   Sim.web = (function(w) return w end)(Sim.web)
-  local p = demarrer("T2", { internet = true, fichiers = { ["/etc/ficsitos.conf"] = CONF["/etc/ficsitos.conf"], ["/lib/util.lua"] = DISQUE["/lib/util.lua"] .. "\n-- local\n" } })
+  local p = demarrer("T2", { internet = true, fichiers = { ["/etc/helmytos.conf"] = CONF["/etc/helmytos.conf"], ["/lib/util.lua"] = DISQUE["/lib/util.lua"] .. "\n-- local\n" } })
   maj(p); Sim.avancer(40); voit(p, "Fichier abîmé"); egal(p.G.systeme.version, "0.1.0"); egal(p.demarrages, 1)
 end)
 test("installation sur un disque vide par Internet Card", function()
