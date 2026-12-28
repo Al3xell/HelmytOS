@@ -7,7 +7,7 @@ fichier 1272 1690865051 usr/widgets/stock.lua
 fichier 1298 2389280812 usr/widgets/planification.lua
 fichier 1406 1913370561 usr/apps/stocks.lua
 fichier 1443 1379196619 bin/aide.lua
-fichier 16163 3321116215 lib/bureau.lua
+fichier 16191 3360833380 lib/bureau.lua
 fichier 1693 662961716 usr/apps/processus.lua
 fichier 18180 2595882865 usr/langues/en.lua
 fichier 182 960576367 bin/mkdir.lua
@@ -23,8 +23,8 @@ fichier 254 1451118590 bin/cd.lua
 fichier 2634 2690201844 usr/apps/fichiers.lua
 fichier 2838 1807368473 lib/util.lua
 fichier 2885 3620107148 usr/apps/terminal.lua
-fichier 2887 2480563860 lib/ecran_t1.lua
 fichier 301 1844142201 usr/widgets/horloge.lua
+fichier 3044 156995937 lib/ecran_t1.lua
 fichier 3163 1785969887 lib/elements.lua
 fichier 319 4263077176 bin/alertes.lua
 fichier 3285 3402628928 usr/apps/reglages.lua
@@ -53,7 +53,7 @@ fichier 4638 3166999062 usr/apps/reseau.lua
 fichier 466 2655162451 lib/langue.lua
 fichier 494 1915131140 usr/widgets/memoire.lua
 fichier 5100 2946911900 lib/plan.lua
-fichier 5158 1244534710 lib/surface.lua
+fichier 5341 1141592980 lib/surface.lua
 fichier 55 863310646 bin/exit.lua
 fichier 57 1257968277 bin/echo.lua
 fichier 57 1499403212 bin/clear.lua
@@ -62,7 +62,7 @@ fichier 589 3282546792 bin/machines.lua
 fichier 5980 4071568326 usr/apps/planification.lua
 fichier 6022 4251327503 usr/apps/usine.lua
 fichier 615 749320868 bin/machine.lua
-fichier 7305 905372431 lib/ecran_t2.lua
+fichier 7433 1859782468 lib/ecran_t2.lua
 fichier 775 4103793055 usr/widgets/raccourcis.lua
 fichier 7868 789971083 usr/apps/editeur.lua
 fichier 810 2400914202 usr/widgets/interrupteur.lua

@@ -125,6 +125,18 @@ test("éditeur : fermer sans enregistrer demande", function()
   p:cliquer("Annuler"); egal(#p.G.systeme.bureau.espaces[3].f, 1)
   p:touche("q", ALT); p:cliquer("Fermer", true); egal(#p.G.systeme.bureau.espaces[3].f, 0); sain(p)
 end)
+test("fenêtres : le [x] ferme à la souris, sur T1 et T2", function()
+  for _, g in ipairs({ "T1", "T2" }) do
+    local p = demarrer(g)
+    local B = p.G.systeme.bureau
+    voit_pas(p, "[x]")
+    B.ouvrir("usine"); B.ouvrir("energie"); Sim.avancer(0.3); voit(p, "[x]"); image(p, "fermer-" .. g)
+    p:cliquer("[x]"); Sim.avancer(0.3); egal(#B.espace().f, 1); egal(B.active().appli, "energie")
+    p:cliquer("[x]"); Sim.avancer(0.3); egal(#B.espace().f, 0)
+    B.ouvrir("editeur"); p:taper("x"); p:cliquer("[x]"); voit(p, "Fermer sans enregistrer")
+    p:cliquer("[x]", true); egal(#B.calques, 0); egal(#B.espace().f, 1); sain(p)
+  end
+end)
 test("script du joueur : erreur avec numéro de ligne, puis arrêt", function()
   local p = demarrer("T2", { fichiers = { ["/home/a.lua"] = "print('un')\nsleep(0.1)\nerror('boum')", ["/home/b.lua"] = "while true do sleep(1) end" } })
   p:touche("t", ALT); p:taper("a.lua"); p:touche("entree"); Sim.avancer(1); voit(p, "a.lua:3: boum")

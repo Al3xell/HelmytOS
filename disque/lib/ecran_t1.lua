@@ -68,6 +68,10 @@ function O.cadre(e, o)
     if o[7] == "normal" then e:ecrire(x + 2, y, " " .. o[6] .. " ", "actif", "tuile")
     else e:ecrire(x + 2, y, " " .. o[6] .. " ", "encre", c) end
   end
+  if o[8] then
+    if o[7] == "normal" then e:ecrire(x + w - 6, y, " [x] ", "actif", "tuile")
+    else e:ecrire(x + w - 6, y, " [x] ", "encre", c) end
+  end
 end
 function O.anneau() end
 function O.icone() end

@@ -129,6 +129,7 @@ function O.cadre(e, o)
   e:lignes({ P(X - d - n, Y - d + n), P(X - d + n, Y - d - n) }, k * 0.7 + 1, "fond")
   e:lignes({ P(x + k, y), P(X, y), P(X, Y - k), P(X - k, Y), P(x, Y), P(x, y + k), P(x + k, y) }, fort and 3 or 1.5, c)
   e:ecrire(x + 2 * e.cw, y + (th - e.ch) / 2 + e.dy, o[6], e.taille, fort and "encre" or "actif")
+  if o[8] then e:ecrire((o[2] + o[4] - 5) * e.cw, y + (th - e.ch) / 2 + e.dy, "[x]", e.taille, fort and "encre" or "actif") end
 end
 function O.anneau(e, o)
   local cx, cy = (o[2] + o[4] / 2) * e.cw, (o[3] + o[5] / 2) * e.ch

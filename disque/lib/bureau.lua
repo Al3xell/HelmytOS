@@ -244,7 +244,7 @@ local function composer(f, x, y, w, h, choisi)
     local s = S.neuve(M.ecran.w, M.ecran.h, { riche = M.ecran.riche, focus = f.focus })
     local z = s
     if f.nu then z = s:partie(x, y, w, h)
-    else z = s:cadre(x, y, w, h, f.titre or f.appli, choisi and "actif" or "normal") end
+    else z = s:cadre(x, y, w, h, f.titre or f.appli, choisi and "actif" or "normal", function() M.fermer(f) end) end
     local app = f.app
     dessiner_app(f, z)
     return s, app == f.app

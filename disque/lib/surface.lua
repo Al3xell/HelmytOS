@@ -54,10 +54,12 @@ function S:gros(x, y, s, c)
   return 2
 end
 
--- style : "normal", "actif" ou "alerte". Renvoie la partie intérieure et l'ordre (modifiable).
-function S:cadre(x, y, w, h, titre, style)
-  local o = self:ordre({ "cadre", self.ox + x, self.oy + y, w, h, U.couper(titre or "", w - 6), style or "normal" })
+-- style : "normal", "actif" ou "alerte". fermer : fonction du [x] en haut à droite (facultatif).
+-- Renvoie la partie intérieure et l'ordre (modifiable).
+function S:cadre(x, y, w, h, titre, style, fermer)
+  local o = self:ordre({ "cadre", self.ox + x, self.oy + y, w, h, U.couper(titre or "", w - (fermer and 11 or 6)), style or "normal", fermer ~= nil })
   local haut = self.riche and 2 or 1
+  if fermer then self:zone(x + w - 6, y, 5, haut, fermer, { souris = true }) end
   return self:partie(x + 2, y + haut, w - 4, h - haut - 1), o
 end
 
