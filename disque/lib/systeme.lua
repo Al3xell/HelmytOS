@@ -84,6 +84,7 @@ function M.choisir_ecran()
   for _, x in ipairs(l) do if x.id == M.reglages.ecran then e = x end end
   if e and M.gpu then
     M.gpu:bindScreen(e.objet)
+    if M.ecran then M.ecran.blocs = nil end
     M.ecran_actuel = e.id
   end
   return e ~= nil
@@ -136,7 +137,9 @@ end
 local barre, tic, image, taille = "", 0, 0, 0
 function M.tour()
   local attente = math.min(N.tour(), 0.2)
-  if B.sale then attente = math.min(attente, math.max(0, (image + 100 - N.ms()) / 1000)) end
+  -- pause : durée minimale entre deux images, en ms. Le T1 ne redessine que ce qui change.
+  local pause = M.ecran.pause
+  if B.sale then attente = math.min(attente, math.max(0, (image + pause - N.ms()) / 1000)) end
   local e = table.pack(event.pull(attente))
   local n = 0
   while e[1] and n < 50 do
@@ -153,7 +156,7 @@ function M.tour()
     if s ~= barre then barre = s; B.sale = true end
     if t - taille > 2000 then taille = t; if M.ecran:mesurer() then B.tout_salir() end end
   end
-  if B.sale and t - image >= 100 then
+  if B.sale and t - image >= pause then
     local debut = N.ms()
     B.dessiner()
     image = N.ms()

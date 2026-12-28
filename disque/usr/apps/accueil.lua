@@ -188,9 +188,34 @@ return function(f, args)
       { L("Retirer"), function() retirer(w) end } })
   end
 
+  -- Dessine un widget dans un bloc, gardé tant que rien ne change pour lui.
+  local function poser(s, w, style)
+    local e, r = etat(w), s.r
+    local cle = table.concat({ s.ox, s.oy, s.w, s.h, style, systeme.bureau.dessin or 0 }, " ")
+    local g = e.garde
+    local focus = r.focus and r.focus - r.n
+    if not g or g.cle ~= cle or g.sig ~= e.sig or g.def ~= W.defs[w.widget] or focus and focus >= 1 and focus <= g.n then
+      local z = require("surface").neuve(s.w, s.h, { riche = s.riche, focus = focus })
+      z.ox, z.oy, z.x0, z.y0, z.x1, z.y1 = s.ox, s.oy, s.x0, s.y0, s.x1, s.y1
+      W.dessiner(z, e, style)
+      local tw, th = W.taille(w)
+      local cx, cy, cw, ch = W.cases(s.w, s.h, w.x, w.y, tw, th)
+      g = { cle = cle, sig = e.sig, def = W.defs[w.widget], n = z.r.n, zones = z.r.zones,
+        bloc = { "bloc", s.ox + cx, s.oy + cy, cw, ch, z.r.ordres } }
+      e.garde = not (focus and focus >= 1 and focus <= g.n) and g or nil
+    end
+    s:ordre(g.bloc)
+    -- Les zones des widgets ne servent pas en édition.
+    if a.edition then return end
+    for _, z in ipairs(g.zones) do
+      r.zones[#r.zones + 1] = { z[1], z[2], z[3], z[4], function() e.garde = nil; z[5]() end, n = z.n and r.n + z.n }
+    end
+    r.n = r.n + g.n
+  end
+
   function a:dessiner(s)
     if not a.edition then
-      for _, w in ipairs(dispo.widgets) do W.dessiner(s, etat(w), "normal") end
+      for _, w in ipairs(dispo.widgets) do poser(s, w, "normal") end
       if #dispo.widgets == 0 then
         local z = s:cadre(0, 0, s.w, s.h, L("accueil : %s", systeme.reglages.nom))
         z:texte(0, 0, L("Cette disposition est vide."))
@@ -209,13 +234,7 @@ return function(f, args)
         end
       end
     end
-    -- Les zones des widgets ne servent pas en édition : on dessine à part.
-    for _, w in ipairs(dispo.widgets) do
-      local z = require("surface").neuve(gw, gh, { riche = s.riche })
-      z.ox, z.oy, z.x0, z.y0, z.x1, z.y1 = g.ox, g.oy, g.x0, g.y0, g.x1, g.y1
-      W.dessiner(z, etat(w), w == choisi and "actif" or "normal")
-      for _, o in ipairs(z.r.ordres) do g:ordre(o) end
-    end
+    for _, w in ipairs(dispo.widgets) do poser(g, w, w == choisi and "actif" or "normal") end
     local p = s:cadre(gw, 0, s.w - gw, s.h, page == "liste" and L("ajouter un widget") or L("réglages : %s", L((W.defs[choisi.widget] or { nom = choisi.widget }).nom)), "actif")
     panneau(p)
     local bas = s:partie(1, gh, gw - 2, 5)

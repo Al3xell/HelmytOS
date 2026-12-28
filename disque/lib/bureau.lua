@@ -34,6 +34,7 @@ M.salir = salir
 function M.tout_salir()
   for _, e in ipairs(M.espaces) do for _, f in ipairs(e.f) do f.surf = nil end end
   for _, c in ipairs(M.calques) do c.surf = nil end
+  M.dessin = (M.dessin or 0) + 1 -- périme aussi les dessins gardés par l'accueil
   M.sale = true
 end
 
@@ -251,6 +252,7 @@ local function composer(f, x, y, w, h, choisi)
   end
   local s, bon = faire()
   if not bon then s = faire() end
+  s.r.ordres.place = { x, y, w, h }
   f.surf, f.place, f.actif = s, { x, y, w, h }, choisi
 end
 
@@ -281,6 +283,7 @@ local function barre()
     local t = (M.avis.alerte and "! " or "") .. M.avis.t
     s:texte(1, 1, U.couper(" " .. t .. " ", w - 2), "encre", M.avis.alerte and "alerte" or "actif")
   end
+  s.r.ordres.place = { 0, 0, w, 2 }
   M.surf_barre = s
   return s
 end
@@ -308,6 +311,7 @@ function M.dessiner()
     local z = s:cadre(0, 2, s.w, s.h - 2, L(e.nom), "normal")
     z:texte(0, 0, L("Cet espace est vide."))
     z:boutons(0, 2, { { L("Ouvrir une application"), M.lanceur, "plein" } })
+    s.r.ordres.place = { 0, 2, s.w, s.h - 2 }
     M.surf_vide = s
     couches[#couches + 1] = s.r.ordres
   else M.surf_vide = nil end

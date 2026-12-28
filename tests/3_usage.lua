@@ -125,6 +125,32 @@ test("éditeur : fermer sans enregistrer demande", function()
   p:cliquer("Annuler"); egal(#p.G.systeme.bureau.espaces[3].f, 1)
   p:touche("q", ALT); p:cliquer("Fermer", true); egal(#p.G.systeme.bureau.espaces[3].f, 0); sain(p)
 end)
+test("T1 : l'image partielle est identique à l'image complète", function()
+  local p = demarrer("T1")
+  local B, E, ms = p.G.systeme.bureau, p.G.systeme.ecran, 0
+  local function image_exacte()
+    local r = {}
+    for _, l in ipairs(Sim.brut[p.g].image) do for _, c in ipairs(l) do r[#r + 1] = c[1] .. table.concat(c[2], ",") .. "/" .. table.concat(c[3], ",") end end
+    return table.concat(r, " ")
+  end
+  local function controler(quoi)
+    Sim.avancer(0.3)
+    B.sale = true; B.dessiner()
+    local partielle = image_exacte()
+    E.blocs = nil; B.sale = true; B.dessiner()
+    if partielle ~= image_exacte() then error("image partielle différente : " .. quoi) end
+  end
+  controler("accueil"); local complet = E.appels
+  d(p.u.vis1).productivity = 0.31; Sim.avancer(4); controler("donnée changée")
+  B.prevenir("un avis"); Sim.avancer(0.3); assert(E.appels < complet / 3, "avis : " .. E.appels .. " appels sur " .. complet); controler("avis")
+  Sim.avancer(6); controler("avis parti")
+  for i = 1, 6 do p:touche("tab"); controler("focus " .. i) end
+  B.ouvrir("usine"); controler("usine"); p:touche("bas"); controler("liste"); p:touche("d", ALT); controler("lanceur")
+  p:touche("q", ALT); controler("lanceur fermé"); B.ouvrir("energie"); controler("deux fenêtres"); p:touche("f", ALT); controler("plein écran")
+  p:touche("f", ALT); p:cliquer("[x]"); controler("fermée"); p:cliquer("[x]"); controler("espace vide")
+  B.ouvrir("personnaliser"); controler("personnaliser"); p:cliquer("Production"); controler("widget choisi"); p:cliquer("Retirer"); controler("widget retiré")
+  p:cliquer("Annuler tout"); controler("annulé"); p.G.systeme.reglage("langue", "en"); controler("langue"); sain(p)
+end)
 test("fenêtres : le [x] ferme à la souris, sur T1 et T2", function()
   for _, g in ipairs({ "T1", "T2" }) do
     local p = demarrer(g)

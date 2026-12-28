@@ -18,7 +18,7 @@ local ICONES = { -- lignes brisées dans un carré de 32
 }
 
 function M.neuf(gpu, taille)
-  local e = setmetatable({ gpu = gpu, riche = true, demande = taille or 12, appels = 0 }, M)
+  local e = setmetatable({ gpu = gpu, riche = true, demande = taille or 12, appels = 0, pause = 100 }, M)
   e:mesurer()
   return e
 end
@@ -165,6 +165,8 @@ function O.icone(e, o)
     e:lignes(pts, 2.5, "actif")
   end
 end
+
+function O.bloc(e, o) for _, x in ipairs(o[6]) do O[x[1]](e, x) end end
 
 -- couches : liste de listes d'ordres, du fond vers l'avant.
 function M:afficher(couches)
