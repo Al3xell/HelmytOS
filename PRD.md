@@ -182,6 +182,18 @@ Chaque ordinateur, ou nœud, fait tourner un HelmytOS complet et gère sa zone. 
 | Un widget qui boucle sans fin | WID-8 couvre les erreurs, pas ce cas : il fige l'ordinateur entier (code du mod lu, à confirmer en jeu) |
 | Coût d'un accueil complet (7 widgets) en dessin et en RAM | Fixe le nombre de widgets conseillé |
 
+### Relevés en jeu du 28 décembre 2026
+
+Script d'essai du lot 0, ordinateur avec GPU T1, écran interne et un Constructor relié.
+
+- Isolation et reprise des coroutines : conformes. Lecture d'une machine par `component.proxy` : conforme.
+- Clics et touches reçus depuis l'écran interne. AltGr, Alt+1, Tab et lettres accentuées au clavier : pas encore essayés.
+- Dessin d'une page de texte sur T1 : moins d'une milliseconde.
+- `computer.getMemory()` renvoie toujours 0 utilisé (sur 1 000 000), même après la création d'une table de 20 000 valeurs. Le code du mod (branche `master`) ne semble jamais lancer ce calcul. L'alerte de saturation de la mémoire est donc sans effet en jeu.
+- `filesystem.move` échoue toujours : fonction non terminée dans le mod. L'OS utilise `filesystem.rename`, qui marche dans un même dossier mais renvoie `true` même en cas de refus.
+- `getCircuit()` renvoie `nil` pour une machine sans circuit électrique. L'OS gère ce cas.
+- Un disque se lit et s'écrit depuis Windows pendant que le jeu tourne.
+
 ## 9. Étapes
 
 1. **Socle :** démarrage, disque, noyau, rendu T1 et T2, mesures de la section 8.

@@ -49,11 +49,8 @@ noter("disque et accents", function()
       f:write(s) f:close()
       f = filesystem.open("/essai-helmytos.txt", "r")
       local l = f:read(100) f:close()
-      filesystem.move("/essai-helmytos.txt", "/essai-helmytos-2.txt")
-      local bouge = filesystem.exists("/essai-helmytos-2.txt") and not filesystem.exists("/essai-helmytos.txt")
-      filesystem.remove("/essai-helmytos-2.txt", false)
+      filesystem.remove("/essai-helmytos.txt", false)
       if l ~= s then error("texte différent", 0) end
-      if not bouge then error("déplacement refusé", 0) end
       return n:sub(1, 8)
     end
   end
