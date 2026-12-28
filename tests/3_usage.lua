@@ -151,6 +151,21 @@ test("T1 : l'image partielle est identique à l'image complète", function()
   B.ouvrir("personnaliser"); controler("personnaliser"); p:cliquer("Production"); controler("widget choisi"); p:cliquer("Retirer"); controler("widget retiré")
   p:cliquer("Annuler tout"); controler("annulé"); p.G.systeme.reglage("langue", "en"); controler("langue"); sain(p)
 end)
+test("T1 : un bouton trop large ne déborde pas de son widget", function()
+  local u = Sim.usine()
+  local id = d(u.vis1).id
+  d(u.vis1).standby = true
+  local p = demarrer("T1", { usine = u, fichiers = { ["/etc/dispositions/accueil.conf"] = "{ widgets = { { widget='machine', x=0, y=0, taille='petit', reglages={ machine='" .. id .. "' } }, { widget='horloge', x=3, y=0, taille='petit' } } }" } })
+  local B = p.G.systeme.bureau
+  B.ouvrir("personnaliser"); Sim.avancer(0.3); voit(p, "[ Remettre")
+  for y, l in ipairs(p:lignes()) do
+    if l:find("[ Remettre", 1, true) then
+      local x = B.accueil.app.gw * 3 // 12
+      assert(p.G.require("util").sub(l, x, x) == "│" and p.G.require("util").sub(l, x + 1, x + 1) == "│", "bouton hors du widget, ligne " .. y .. " : " .. l)
+    end
+  end
+  sain(p)
+end)
 test("fenêtres : le [x] ferme à la souris, sur T1 et T2", function()
   for _, g in ipairs({ "T1", "T2" }) do
     local p = demarrer(g)

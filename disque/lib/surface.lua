@@ -115,8 +115,9 @@ function S:zone(x, y, w, h, f, o)
   return z.n ~= nil and z.n == r.focus
 end
 
--- style : "plein" (action principale) ou nil. Renvoie la largeur.
+-- style : "plein" (action principale) ou nil. Renvoie la largeur. Un nom trop long est coupé.
 function S:bouton(x, y, nom, f, style)
+  nom = U.couper(nom, self.x1 - self.ox - x - 4)
   local w = U.len(nom) + 4
   if self.oy + y >= self.y1 or self.oy + y < self.y0 then
     self:zone(x, y, w, 1, f)
