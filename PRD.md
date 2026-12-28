@@ -187,12 +187,28 @@ Chaque ordinateur, ou nœud, fait tourner un HelmytOS complet et gère sa zone. 
 Script d'essai du lot 0, ordinateur avec GPU T1, écran interne et un Constructor relié.
 
 - Isolation et reprise des coroutines : conformes. Lecture d'une machine par `component.proxy` : conforme.
-- Clics et touches reçus depuis l'écran interne. AltGr, Alt+1, Tab et lettres accentuées au clavier : pas encore essayés.
+- Clics, touches, lettres accentuées et AltGr reçus depuis l'écran interne. Alt gauche + 1 et Tab : pas encore essayés.
 - Dessin d'une page de texte sur T1 : moins d'une milliseconde.
 - `computer.getMemory()` renvoie toujours 0 utilisé (sur 1 000 000), même après la création d'une table de 20 000 valeurs. Le code du mod (branche `master`) ne semble jamais lancer ce calcul. L'alerte de saturation de la mémoire est donc sans effet en jeu.
 - `filesystem.move` échoue toujours : fonction non terminée dans le mod. L'OS utilise `filesystem.rename`, qui marche dans un même dossier mais renvoie `true` même en cas de refus.
 - `getCircuit()` renvoie `nil` pour une machine sans circuit électrique. L'OS gère ce cas.
 - Un disque se lit et s'écrit depuis Windows pendant que le jeu tourne.
+
+Premier lancement de l'OS complet, même ordinateur : `eeprom/helmytos.lua` lancé par le MCP, sans passer par l'EEPROM.
+
+- Démarrage sur T1 en 120 × 30, sans erreur au journal. Journal système écrit sur la disquette.
+- Vitesse du Lua : 10 000 tours de boucle vide en 36 ms, 10 000 appels de fonction en 155 ms. C'est elle qui limite l'OS : 1000 appels au GPU T1 prennent 23 ms.
+- Le GPU T1 garde l'image précédente après `flush`. L'OS ne redessine donc que les blocs modifiés, et l'accueil garde le dessin de chaque widget.
+- Accueil de 8 widgets, avant puis après : changement dans la barre, environ 100 ms puis 20 ms ; image complète, 225 appels puis 105, toujours environ 100 ms.
+- Une touche dans Usine, Réglages, Terminal ou Processus : de 17 à 57 ms de traitement et de dessin, hors attente entre deux images (100 ms à l'origine, ramenée à 35 ms sur T1).
+- Constructor lu correctement : arrêté, « Pas de courant », comme la lecture directe du composant.
+- Recette et cadence envoyées depuis l'écran, puis relues par l'OS. La cadence était déjà à 100 % : son changement réel reste à essayer.
+- `computer.magicTime()` donne l'heure UTC : en France, régler le décalage de l'heure à 1 en hiver, 2 en été.
+- Mise en veille puis remise en marche depuis l'écran : effet relu par l'OS.
+- Après une relance du programme : nom de l'ordinateur, décalage de l'heure, nom de machine et disposition de l'accueil retrouvés.
+- `productivity` baisse lentement après un arrêt : 38 %, puis 33 % quinze secondes plus tard, sur une machine sans courant. L'OS affiche bien « arrêtée », mais lui compte encore un débit pendant ce temps (PLA-2).
+- Fenêtres sans fermeture à la souris (BUR-1) : bouton [x] ajouté, testé dans le simulateur, à confirmer en jeu.
+- Pas encore vérifiés : couleurs, chiffres d'une machine en production, déplacement et réglage d'un widget, redémarrage de l'ordinateur, 30 minutes sans arrêt, écran T2.
 
 ## 9. Étapes
 
