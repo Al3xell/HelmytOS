@@ -165,6 +165,13 @@ test("foreuse suivie, pompe et gare ignorées", function()
   u.acteurs[#u.acteurs + 1] = Sim.batiment("Foreuse", 1, 0, u.circuit); u.acteurs[#u.acteurs + 1] = Sim.batiment("Pompe", 0, 0, u.circuit)
   local p = demarrer("T2", { usine = u }); p.G.systeme.bureau.ouvrir("usine"); Sim.avancer(0.3); voit(p, "! Foreuse"); voit_pas(p, "Pompe"); sain(p)
 end)
+test("mv : même dossier, autre dossier, cible existante", function()
+  local p = demarrer("T2", { fichiers = { ["/home/a.txt"] = "A", ["/home/b.txt"] = "B", ["/home/d/x.txt"] = "X", ["/home/e/y.txt"] = "Y" } })
+  p:touche("t", ALT)
+  for _, c in ipairs({ "mv a.txt c.txt", "mv c.txt b.txt", "mv c.txt d/c.txt", "mv d e/d" }) do p:taper(c); p:touche("entree"); Sim.avancer(0.5) end
+  T.egal(p.f["/home/a.txt"], nil); T.egal(p.f["/home/b.txt"], "B"); T.egal(p.f["/home/c.txt"], nil)
+  T.egal(p.f["/home/d"], nil); T.egal(p.f["/home/e/d/c.txt"], "A"); T.egal(p.f["/home/e/d/x.txt"], "X"); sain(p)
+end)
 test("les exemples de la documentation fonctionnent", function()
   local doc = SOURCES["docs/WIDGETS.md"]
   local blocs = {}

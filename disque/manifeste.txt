@@ -33,10 +33,10 @@ fichier 335 3302255154 bin/stocks.lua
 fichier 337 1860790066 bin/veille.lua
 fichier 338 3441452908 bin/marche.lua
 fichier 339 1963485771 bin/ls.lua
-fichier 3420 2790141748 lib/fichiers.lua
 fichier 3561 2362388436 lib/coquille.lua
 fichier 358 949449718 bin/noeuds.lua
 fichier 365 1298494142 bin/energie.lua
+fichier 3683 6916770 lib/fichiers.lua
 fichier 3989 673076729 lib/donnees.lua
 fichier 404 836598061 bin/cadence.lua
 fichier 405 2524544549 bin/rm.lua

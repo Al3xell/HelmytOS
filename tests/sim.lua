@@ -200,9 +200,13 @@ local function fs_neuf(o)
     d()[p] = nil
     return true
   end
-  function fs.move(a, b)
-    a, b = n(a), n(b); ecriture()
-    if d()[a] == nil or d()[b] ~= nil then return false end
+  -- Comme le mod : déplacement jamais terminé, il échoue toujours (FileSystemRoot.cpp).
+  function fs.move() return false end
+  -- Relevé en jeu : renvoie true même quand la cible existe et que rien ne bouge.
+  function fs.rename(a, nom)
+    a = n(a); verif(type(nom) == "string", "nom attendu"); ecriture()
+    local b = n(parent(a) .. "/" .. nom)
+    if nom == "" or nom:find("/", 1, true) or d()[a] == nil or d()[b] ~= nil then return true end
     local m = {}
     for q, v in pairs(d()) do if q == a or q:sub(1, #a + 1) == a .. "/" then m[q] = v end end
     for q, v in pairs(m) do d()[q] = nil; d()[b .. q:sub(#a + 1)] = v end

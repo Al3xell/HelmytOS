@@ -44,15 +44,21 @@ local function brut(p, s, mode)
   end)
 end
 
+-- Dans le même dossier seulement. filesystem.move échoue toujours dans le mod, et rename renvoie
+-- true même quand il refuse : seule la présence des fichiers fait foi.
+local function renommer(a, b)
+  local _, e = essai(fs.rename, a, M.nom(b))
+  if M.existe(b) and not M.existe(a) then return true end
+  return nil, e or "déplacement refusé"
+end
+
 -- Écrit d'abord à côté, puis remplace : une coupure laisse toujours une version lisible.
 function M.ecrire(p, s)
   M.creer_dossier(M.parent(p))
   local ok, e = brut(p .. ".nouveau", s)
   if not ok then return nil, e end
   if M.existe(p) then essai(fs.remove, p, false) end
-  local r, e2 = essai(fs.move, p .. ".nouveau", p)
-  if not r and not M.existe(p) then return nil, e2 or "déplacement refusé" end
-  return true
+  return renommer(p .. ".nouveau", p)
 end
 
 function M.ajouter(p, s) M.creer_dossier(M.parent(p)); return brut(p, s, "a") end
@@ -90,9 +96,10 @@ end
 
 function M.deplacer(a, b)
   if M.existe(b) then return nil, "existe déjà : " .. b end
-  local _, e = essai(fs.move, a, b)
-  if M.existe(b) and not M.existe(a) then return true end
-  return nil, e or "déplacement refusé"
+  if M.parent(a) == M.parent(b) then return renommer(a, b) end
+  local ok, e = M.copier(a, b)
+  if not ok then return nil, e end
+  return M.supprimer(a)
 end
 
 function M.copier(a, b)
